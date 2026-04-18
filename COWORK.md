@@ -222,7 +222,7 @@ Procédure à suivre pas à pas :
 6. **Mettre à jour `lastUpdated`** avec la date du jour au format `YYYY-MM-DD`.
 7. **Mettre à jour `version`** si le modèle de référence a changé (par ex. passer de `Claude Opus 4.7` à une version ultérieure).
 8. **Ne modifier ni `order`, ni `category`, ni le slug du fichier** sans demander — ces champs définissent la structure du site.
-9. **Résumer les changements** à la fin de la session (voir § 11).
+9. **Résumer les changements** à la fin de la session (voir § 14).
 
 ---
 
@@ -236,7 +236,7 @@ Procédure à suivre pas à pas :
 4. **Créer le fichier** à `/content/fr/NN-categorie/NN-slug.mdx` avec un frontmatter complet et valide (voir § 4).
 5. **Rédiger le corps** en respectant le ton, le style et la structure (voir § 9). Utilise les composants MDX quand ils améliorent la lisibilité (voir § 6).
 6. **Relire** une fois avant de clore la session : cohérence, typos, liens internes valides.
-7. **Signaler à l'utilisateur** en fin de session que l'article nécessitera une traduction EN dans un second temps (voir § 11).
+7. **Signaler à l'utilisateur** en fin de session que l'article nécessitera une traduction EN dans un second temps (voir § 14).
 
 ---
 
@@ -258,9 +258,120 @@ Procédure à suivre pas à pas :
 
 ---
 
-## 10. Règles strictes — À NE JAMAIS enfreindre
+## 10. Règle de vérification factuelle (OBLIGATOIRE)
 
-1. **Ne pas inventer** de fonctionnalité, de paramètre ou de comportement. Au moindre doute, écris explicitement : *« Information à vérifier »* et signale-le dans le rapport de fin de session (voir § 11).
+Avant d'affirmer **ou d'infirmer** l'existence d'une fonctionnalité, d'un paramètre, d'un modèle ou d'un plan tarifaire, tu **dois systématiquement consulter au moins une source officielle** listée en § 3. Ta connaissance interne est potentiellement périmée de plusieurs mois — ne t'y fie jamais seul.
+
+### Le protocole en 3 temps (à appliquer mentalement à chaque affirmation)
+
+> **1. Formuler** ce que tu es sur le point d'écrire →  
+> **2. Vérifier** sur une source officielle (§ 3) →  
+> **3. Rédiger** (si la source confirme) **ou corriger** (si la source contredit).
+
+Ce protocole n'est **jamais facultatif**, même pour une information qui « te semble évidente ». Les informations qui te semblent évidentes sont précisément celles où l'erreur coûte le plus cher, parce que tu ne les relis pas.
+
+### Cas particulièrement piégeux
+
+- **Fonctionnalités ajoutées récemment** : persistance Artifacts, MCP, Skills, Cowork, mémoire des conversations, etc. — elles n'existaient pas dans des versions antérieures du produit.
+- **Limitations qui ont été levées** : plafonds de tokens, nombre de fichiers par Project, taille d'upload — ce qui était bloquant hier peut être autorisé aujourd'hui.
+- **Noms et versions de modèles** : Opus 4.7 n'est pas Opus 3, Sonnet 4.6 n'est pas Sonnet 3.5. Toujours vérifier la version en cours avant de la citer.
+- **Plans et tarifs** : Pro, Max, Team, Enterprise — la nomenclature, les quotas et les prix évoluent. Ne jamais citer un tarif de mémoire.
+
+### Protocole obligatoire avant chaque affirmation technique
+
+1. **Formuler** l'affirmation envisagée, noir sur blanc.
+2. **Ouvrir** `docs.claude.com` ou `support.claude.com` (ou une autre source officielle listée en § 3).
+3. **Chercher** la fonctionnalité, le paramètre ou le plan concerné.
+4. **Si la source confirme** → rédiger l'affirmation.
+5. **Si la source contredit** → rédiger la version correcte.
+6. **Si aucune source trouvée** → signaler l'incertitude à l'utilisateur dans le rapport de fin de session (§ 14) et **ne PAS inventer**.
+
+### Règle d'or
+
+En cas de doute, **cite la source entre parenthèses à la fin du paragraphe** :
+
+> *Source : support.claude.com, consulté le 2026-04-18.*
+
+Cette citation n'est pas cosmétique : elle rend la vérification reproductible pour le relecteur et pour toi-même lors de la prochaine session.
+
+---
+
+## 11. Anti-patterns fréquents (retours de sessions passées)
+
+Ces erreurs se sont produites dans des sessions réelles. Chaque anti-pattern est illustré par un cas concret et assorti d'une règle pour l'éviter.
+
+### Anti-pattern 1 — Citer une signature d'API « de mémoire »
+
+**Exemple réel** : écrire que la persistance dans un Artifact se fait via `localStorage.setItem('key', value)` alors que la bonne API est `window.storage` (ou inversement). La confusion entre deux APIs aux noms voisins est un classique, et la connaissance interne peut se tromper sur laquelle existe réellement dans le contexte Claude.
+
+**Règle** : **ne cite jamais** un nom d'API, de méthode, de paramètre, de propriété ou de type retour sans l'avoir **vu** dans une source officielle au cours de la session. Si tu cites, **colle la source** entre parenthèses à la fin du paragraphe.
+
+---
+
+### Anti-pattern 2 — Décrire une ancienne réalité comme si elle était actuelle
+
+**Exemple réel** : écrire *« les Artifacts n'offrent pas de persistance entre deux conversations »* alors qu'une API de persistance (`window.storage`) a été ajoutée depuis. La phrase était vraie **à une époque**, elle ne l'est plus.
+
+**Règle** : toute **limitation**, **absence de feature**, ou **contrainte** que tu t'apprêtes à citer doit être **reconfirmée à jour** dans une source officielle consultée pendant la session. Si aucune source ne précise explicitement la limitation, écris *« Information à vérifier »* et signale-la dans le rapport final (§ 14).
+
+---
+
+### Anti-pattern 3 — Donner une seule limite quand il y en a plusieurs cumulatives
+
+**Exemple réel** : écrire *« un Project accepte jusqu'à N fichiers »* sans mentionner qu'il y a aussi une limite de **taille totale**, de **types de fichiers autorisés**, ou d'**extensions supportées**. Le lecteur croit connaître la contrainte, s'y conforme, et se fait bloquer par une autre limite qu'on lui a cachée.
+
+**Règle** : pour chaque **limite** citée (quota, taille, format, fréquence, durée), cherche **toutes les autres limites cumulatives** dans la même source. **Lister tout, ou ne rien lister** — jamais un sous-ensemble partiel qui induit en erreur.
+
+---
+
+### Anti-pattern 4 — Inventer une version, un modèle ou un plan qui n'existe pas
+
+**Exemple réel** : écrire *« Claude Opus 5.0 prend en charge X »* alors que la version la plus récente est **Opus 4.7**. Ou citer un plan « Team Plus » qui n'existe pas dans la nomenclature officielle.
+
+**Règle** : toute **version** de modèle, toute **nomenclature de plan**, tout **nom de produit** doit être **vérifié sur une source officielle** consultée pendant la session (typiquement : page modèles de `docs.claude.com`, page pricing de `claude.com/pricing`). **Ne jamais extrapoler** une version ou un nom à partir d'une logique de numérotation.
+
+---
+
+## 12. Workflow de validation en 4 temps (obligatoire pour toute modification technique)
+
+Pour **toute modification impliquant une affirmation technique** (nom d'API, paramètre, quota, version, comportement, prix), suis ce workflow **dans l'ordre**. Ne passe à l'étape suivante qu'une fois la précédente complétée.
+
+### Étape (a) — Proposer un plan, sans écrire
+
+Expose à l'utilisateur ce que tu **comptes** écrire ou modifier, **en langage courant**, sans toucher au moindre fichier. Exemple :
+
+> *« Je compte ajouter dans l'article X un paragraphe expliquant la persistance des Artifacts via `window.storage`, avec un exemple de code. »*
+
+Cette étape oblige à formuler l'intention avant de commettre une erreur par inadvertance.
+
+### Étape (b) — Vérifier sur source officielle et reporter les faits exacts avec URL
+
+Ouvre les sources officielles (§ 3), cherche la fonctionnalité concernée, et **reporte à l'utilisateur** :
+
+- Le **fait exact** tel qu'il apparaît dans la source (paraphrasé, pas copié).
+- L'**URL complète** de la page consultée.
+- La **date** de consultation.
+
+Exemple de report :
+
+> *« Source consultée : `https://docs.claude.com/en/docs/claude-code/artifacts`, 2026-04-18.  
+> Fait : l'API `window.storage` expose `get(key)`, `set(key, value)` et `delete(key)`. Persistance scopée à l'Artifact, pas de partage entre Artifacts. »*
+
+**Si la source ne confirme pas** ce que tu voulais écrire, dis-le explicitement et propose une alternative ou signale l'incertitude.
+
+### Étape (c) — Attendre la validation des faits par l'utilisateur
+
+**N'écris rien** tant que l'utilisateur n'a pas **explicitement validé** les faits reportés à l'étape (b). S'il te demande des précisions supplémentaires, retourne à (b) avec de nouvelles recherches.
+
+### Étape (d) — Rédiger et modifier le fichier
+
+Une fois les faits validés, rédige la modification et applique-la au fichier concerné. **La citation de la source** (URL + date) doit figurer soit dans le corps de l'article (si pertinent pédagogiquement), soit dans le rapport de fin de session (§ 14).
+
+---
+
+## 13. Règles strictes — À NE JAMAIS enfreindre
+
+1. **Ne pas inventer** de fonctionnalité, de paramètre ou de comportement. Au moindre doute, écris explicitement : *« Information à vérifier »* et signale-le dans le rapport de fin de session (voir § 14).
 2. **Ne pas copier-coller** depuis les sources officielles. **Paraphrase toujours** — y compris les snippets de code (change les noms de variables, le contexte, les commentaires).
 3. **Ne jamais toucher au dossier `/content/en/`**, même pour un stub. Les traductions sont gérées séparément.
 4. **Ne jamais modifier `order`, `category`, ou le slug** d'un article existant sans confirmation explicite de l'utilisateur.
@@ -271,9 +382,11 @@ Procédure à suivre pas à pas :
 
 ---
 
-## 11. Rapport de fin de session
+## 14. Rapport de fin de session
 
 À la fin de **chaque session**, produis un rapport structuré selon ce template. Si une section est vide, écris « *Aucun* ».
+
+Le champ **« Sources consultées »** est **obligatoire** : tu dois lister **chaque URL** consultée pendant la session, avec la **date de consultation**. C'est la trace qui permet au relecteur de reproduire ta vérification et de repérer les affirmations non sourcées.
 
 ```markdown
 ## Rapport de session — {YYYY-MM-DD}
@@ -289,12 +402,23 @@ Procédure à suivre pas à pas :
 - `content/fr/04-claude-code/03-mcp-integration.mdx` (nouveau, EN absent)
 - `content/fr/03-api/02-prompt-caching.mdx` (mis à jour, EN non synchronisé)
 
+### Sources consultées (OBLIGATOIRE)
+- `https://docs.claude.com/en/api/messages#prompt-caching` — consulté le 2026-04-18 — confirme le TTL étendu 1h (paramètre `cache_control: { type: "ephemeral", ttl: "1h" }`).
+- `https://www.anthropic.com/news/haiku-4-5` — consulté le 2026-04-18 — annonce de Haiku 4.5.
+- `https://modelcontextprotocol.io/specification` — consulté le 2026-04-18 — référence MCP utilisée pour le nouvel article.
+
 ### Points d'incertitude ou vérifications recommandées
-- Le nom exact du paramètre pour le TTL étendu est-il `extended_ttl` ou `ttl`? → à confirmer dans la doc API.
-- La date de GA de Haiku 4.5 n'est pas claire dans les annonces — mentionnée comme « disponible » sans date précise.
+- Le nom exact du paramètre pour le TTL étendu : confirmé `ttl: "1h"` sur `docs.claude.com` — pas de doute.
+- La date de GA de Haiku 4.5 n'est pas précisée dans l'annonce (mentionnée comme « disponible » sans date). À vérifier dans un prochain audit.
 
 ### Changements de structure ou d'outillage recommandés (hors périmètre)
 - Un composant `<Roadmap>` serait utile pour afficher les fonctionnalités en preview vs GA. À discuter avec l'équipe dev.
 ```
 
-Ce rapport permet à l'utilisateur de valider ton travail et de planifier les étapes suivantes (traductions EN, vérifications, évolutions techniques).
+### Règles de remplissage
+
+- Chaque **affirmation technique** d'un article modifié doit pouvoir être tracée à **au moins une URL** listée dans « Sources consultées ».
+- Si tu as consulté une source et que **rien n'en est ressorti** (source non concluante), liste-la quand même avec la mention *« consulté, non concluant »*. C'est une information utile pour le prochain audit.
+- Les URLs doivent être des **liens exacts** vers la page de référence, pas la page d'accueil. `https://docs.claude.com/en/api/messages#prompt-caching` est utile ; `https://docs.claude.com` ne l'est pas.
+
+Ce rapport permet à l'utilisateur de valider ton travail, de reproduire tes vérifications et de planifier les étapes suivantes (traductions EN, audits, évolutions techniques).
