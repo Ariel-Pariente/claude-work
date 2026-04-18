@@ -8,7 +8,7 @@ version: "Claude Opus 4.7"
 tags: ["api", "débutant", "sdk"]
 ---
 
-L'API Claude s'appelle depuis n'importe quel langage via HTTP, mais Anthropic publie des SDK officiels pour Python, TypeScript/JavaScript, Java, Go et Ruby.
+L'API Claude s'appelle depuis n'importe quel langage via HTTP, mais Anthropic publie des SDK officiels pour **Python, TypeScript/JavaScript, Java, Go, Ruby, C# et PHP** — ainsi qu'un binaire CLI (`ant`) pour le scripting shell.
 
 ## 1. Obtenir une clé API
 
@@ -61,6 +61,6 @@ Mettez vos instructions de rôle dans `system`, pas dans un premier message `use
 
 ## Et ensuite ?
 
-- Apprenez le [prompt caching](/fr/docs/api/prompt-caching) pour diviser vos coûts par 10 sur les prompts longs.
+- Apprenez le [prompt caching](/fr/docs/api/prompt-caching) : les tokens relus depuis le cache coûtent ~90 % de moins que des tokens input standards.
 - Explorez les outils (tool use) pour laisser Claude appeler vos fonctions.
 - Regardez l'API Batch pour les traitements massifs à -50 %.

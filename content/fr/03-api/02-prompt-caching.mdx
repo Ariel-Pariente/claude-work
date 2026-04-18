@@ -46,14 +46,29 @@ const message = await client.messages.create({
   leftTitle="Token en cache hit"
   rightTitle="Token standard"
   items={[
-    { label: "Coût relatif", left: "~10% du prix input", right: "100%" },
+    { label: "Coût relatif", left: "10% du prix input (0.1×)", right: "100% (1×)" },
     { label: "Latence", left: "Bien plus faible", right: "Standard" },
     { label: "TTL par défaut", left: "5 minutes", right: "N/A" }
   ]}
 />
 
+### Coût d'écriture du cache
+
+Écrire dans le cache coûte plus cher qu'un token input standard — c'est le prix à amortir sur les lectures :
+
+- **Cache write TTL 5 min** : 1.25× le prix input
+- **Cache write TTL 1 h** : 2× le prix input
+- **Cache read** (hit) : 0.1× le prix input
+
+Seuil de rentabilité (en comptant la 1re requête qui écrit le cache) :
+
+- **TTL 5 min** : rentable dès la **2e utilisation** du bloc (1 write à 1.25× + 1 read à 0.1× = 1.35× contre 2× sans cache).
+- **TTL 1 h** : rentable dès la **3e utilisation** (le surcoût d'écriture de +1× met une relecture de plus à être absorbé).
+
+Chaque relecture supplémentaire économise 0.9× le prix input.
+
 <Callout type="warning" title="TTL de 5 minutes">
-Le cache expire 5 minutes après le dernier hit. Si vos appels sont trop espacés, le cache se rafraîchit (= coût d'écriture) au lieu d'être réutilisé. Pour les besoins plus longs, il existe un TTL étendu (1h) en option.
+Le cache expire 5 minutes après le dernier hit. Si vos appels sont trop espacés, le cache se rafraîchit (= nouveau coût d'écriture 1.25×) au lieu d'être réutilisé. Pour des besoins plus longs, utilisez le TTL étendu 1 h (coût d'écriture 2×).
 </Callout>
 
 ## Mesurer l'impact

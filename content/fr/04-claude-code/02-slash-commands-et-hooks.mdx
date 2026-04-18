@@ -48,15 +48,27 @@ Les **hooks** sont des commandes shell exécutées automatiquement par Claude Co
 ```
 
 <Callout type="info" title="Où configurer ?">
-Les hooks se définissent dans `~/.claude/settings.json` (global) ou `.claude/settings.json` (projet). Les deux se combinent.
+Les hooks peuvent être définis à plusieurs niveaux qui se combinent :
+
+- `~/.claude/settings.json` — global, non partagé
+- `.claude/settings.json` — projet, partagé via Git
+- `.claude/settings.local.json` — projet, local (gitignored)
+- Policies managées (org-wide, admin-controlled)
+- Plugins (`hooks/hooks.json`) et frontmatter YAML de skills/agents
 </Callout>
 
 ## Cas d'usage typiques
 
 - **PreToolUse sur `Bash`** — bloquer les commandes dangereuses (`rm -rf`, `git push --force`)
 - **PostToolUse sur `Edit|Write`** — formatter/linter automatiquement
-- **Stop** — lancer le type-check à la fin de chaque session
+- **Stop / SessionEnd** — lancer le type-check à la fin de chaque session
 - **UserPromptSubmit** — injecter du contexte dynamique (état Git, issue en cours)
+- **SessionStart** — charger du contexte au démarrage
+- **PreCompact / PostCompact** — agir autour du compactage de contexte
+
+<Callout type="info" title="Au-delà des 4 événements ci-dessus">
+Claude Code expose une vingtaine d'événements supplémentaires (`PermissionRequest`, `PermissionDenied`, `PostToolUseFailure`, `TaskCreated`, `TaskCompleted`, `SubagentStart`, `SubagentStop`, `FileChanged`, `Notification`, etc.). Voir la [doc hooks officielle](https://code.claude.com/docs/en/hooks) pour la liste complète.
+</Callout>
 
 <Callout type="warning" title="Les hooks exécutent du code arbitraire">
 Un hook mal écrit peut ralentir ou bloquer toute une session. Testez en local avant de partager un `settings.json` à votre équipe.

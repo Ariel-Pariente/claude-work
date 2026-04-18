@@ -29,9 +29,28 @@ tags: ["claude-code", "cli", "débutant"]
 
 ## Installation (CLI)
 
+**macOS / Linux / WSL** :
+
 ```bash
-npm install -g @anthropic-ai/claude-code
+curl -fsSL https://claude.ai/install.sh | bash
 ```
+
+**Windows (PowerShell)** :
+
+```powershell
+irm https://claude.ai/install.ps1 | iex
+```
+
+Alternatives via gestionnaire de paquets :
+
+```bash
+brew install --cask claude-code        # macOS (Homebrew)
+winget install Anthropic.ClaudeCode    # Windows (WinGet)
+```
+
+<Callout type="info" title="Mises à jour">
+L'installation native (script) se met à jour automatiquement. Homebrew et WinGet ne mettent **pas** à jour automatiquement : lancez périodiquement `brew upgrade claude-code` ou `winget upgrade Anthropic.ClaudeCode`.
+</Callout>
 
 Puis lancez `claude` depuis la racine d'un projet pour ouvrir une session interactive.
 
