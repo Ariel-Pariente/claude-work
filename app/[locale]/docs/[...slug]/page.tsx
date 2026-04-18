@@ -146,7 +146,8 @@ export default async function ArticlePage({
                   [rehypePrettyCode, prettyCodeOptions],
                   [rehypeAutolinkHeadings, { behavior: 'wrap' }]
                 ]
-              }
+              },
+              blockJS: false
             }}
           />
         </div>
