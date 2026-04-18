@@ -1,0 +1,43 @@
+---
+title: "Les Artifacts sur Claude.ai"
+description: "Générer et itérer sur du contenu autonome (code, documents, diagrammes, mini-apps) dans un panneau dédié."
+category: "claude-ai"
+order: 2
+lastUpdated: "2026-04-18"
+version: "Claude Opus 4.7"
+tags: ["claude-ai", "artifacts", "débutant"]
+---
+
+Les **Artifacts** sont un panneau latéral où Claude génère du contenu autonome — du code, des documents, des diagrammes ou même de petites applications interactives — sans polluer le fil de conversation.
+
+## Quand Claude crée-t-il un Artifact ?
+
+Claude décide de créer un Artifact quand le contenu généré remplit au moins un de ces critères :
+
+- Plus de 20 lignes environ
+- Destiné à être réutilisé (copié, modifié, partagé)
+- Autonome (une page HTML, un composant React, un SVG)
+- Itératif (vous allez demander des modifications)
+
+<Callout type="info" title="Types d'Artifacts">
+Les formats supportés incluent Markdown, code (tous langages), HTML/CSS/JS, SVG, diagrammes Mermaid, et applications React.
+</Callout>
+
+## Itérer sur un Artifact
+
+Chaque modification crée une **nouvelle version** de l'Artifact. Vous pouvez naviguer entre les versions avec la barre latérale et revenir à une version antérieure.
+
+## Exemple d'usage
+
+<FeatureCard
+  title="Mini-app React interactive"
+  description="Demandez une todo-list, un quiz, une calculatrice — Claude génère une app React complète que vous pouvez tester immédiatement dans le panneau."
+/>
+
+## Publier un Artifact
+
+Vous pouvez publier un Artifact pour le partager via un lien public. Attention : le contenu partagé n'est pas privé, réfléchissez avant de diffuser.
+
+<Callout type="warning" title="Limites">
+Les Artifacts n'ont pas accès à votre filesystem ni à des API externes arbitraires. Pour ça, passez à Claude Code ou à l'API.
+</Callout>

@@ -1,0 +1,51 @@
+---
+title: "Qu'est-ce que Claude ?"
+description: "Une introduction à Claude, la famille de modèles d'IA d'Anthropic, et à l'écosystème de produits qui l'entoure."
+category: "introduction"
+order: 1
+lastUpdated: "2026-04-18"
+version: "Claude Opus 4.7"
+tags: ["débutant", "vue-d-ensemble"]
+---
+
+Claude est une famille de modèles d'intelligence artificielle développée par **Anthropic**. L'écosystème inclut l'interface web Claude.ai, une API pour les développeurs, Claude Code pour les tâches de programmation, et un ensemble d'extensions comme MCP et Skills.
+
+## Les surfaces d'utilisation
+
+<FeatureCard
+  title="Claude.ai"
+  description="L'interface web grand public : conversations, Projects, Artifacts."
+/>
+
+## Un exemple de code
+
+```ts
+import Anthropic from '@anthropic-ai/sdk';
+
+const client = new Anthropic();
+const msg = await client.messages.create({
+  model: 'claude-opus-4-7',
+  max_tokens: 1024,
+  messages: [{ role: 'user', content: 'Bonjour Claude.' }]
+});
+```
+
+<Callout type="tip" title="Par où commencer ?">
+Si vous débutez, commencez par créer un compte sur Claude.ai et testez l'interface web avant de toucher à l'API.
+</Callout>
+
+## Comparaison rapide
+
+<Comparison
+  leftTitle="Claude.ai"
+  rightTitle="API"
+  items={[
+    { label: "Interface graphique", left: true, right: false },
+    { label: "Scriptable / automatisable", left: false, right: true },
+    { label: "Facturation", left: "Abonnement", right: "À l'usage" }
+  ]}
+/>
+
+### En résumé
+
+Claude n'est pas qu'un chatbot : c'est un ensemble de produits qui se complètent. Choisissez la surface la plus adaptée à votre cas d'usage.

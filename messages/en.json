@@ -1,0 +1,37 @@
+{
+  "site": {
+    "title": "Claude Docs",
+    "tagline": "Learn Claude, from A to Z"
+  },
+  "nav": {
+    "home": "Home",
+    "docs": "Documentation",
+    "search": "Search",
+    "searchPlaceholder": "Search the documentation...",
+    "toggleTheme": "Toggle theme",
+    "language": "Language",
+    "tableOfContents": "On this page"
+  },
+  "home": {
+    "heroTitle": "The educational documentation for Claude",
+    "heroSubtitle": "A structured path to master Claude.ai, the API, Claude Code, MCP, Skills, and more.",
+    "ctaStart": "Get started",
+    "ctaBrowse": "Browse courses",
+    "pathsTitle": "Suggested paths",
+    "pathBeginnerTitle": "Beginner",
+    "pathBeginnerDesc": "Discover Claude, the Claude.ai interface, Projects and Artifacts.",
+    "pathAdvancedTitle": "Advanced",
+    "pathAdvancedDesc": "API, Claude Code, MCP, Skills and automation."
+  },
+  "article": {
+    "lastUpdated": "Last updated",
+    "version": "Version",
+    "previous": "Previous",
+    "next": "Next",
+    "translationPending": "Translation in progress — French content shown",
+    "onThisPage": "On this page"
+  },
+  "footer": {
+    "madeWith": "Community educational documentation"
+  }
+}

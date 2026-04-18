@@ -1,0 +1,52 @@
+---
+title: "Claude Code : vue d'ensemble"
+description: "Un agent de développement qui vit dans votre terminal, édite votre code, exécute vos tests et respecte votre workflow Git."
+category: "claude-code"
+order: 1
+lastUpdated: "2026-04-18"
+version: "Claude Opus 4.7"
+tags: ["claude-code", "cli", "débutant"]
+---
+
+**Claude Code** est l'outil officiel d'Anthropic pour faire travailler Claude directement dans un projet de code. Il s'installe localement, lit et modifie les fichiers, exécute des commandes, et s'intègre à Git, aux IDE et à MCP.
+
+## Où Claude Code est-il disponible ?
+
+<FeatureCard
+  title="CLI (terminal)"
+  description="L'interface historique : `claude` dans n'importe quel dossier de projet."
+/>
+
+<FeatureCard
+  title="Extensions IDE"
+  description="VS Code, JetBrains — rendu natif du chat, edits visibles dans l'éditeur."
+/>
+
+<FeatureCard
+  title="Application desktop & web"
+  description="Applications Mac/Windows et interface claude.ai/code pour utiliser Claude Code hors du terminal."
+/>
+
+## Installation (CLI)
+
+```bash
+npm install -g @anthropic-ai/claude-code
+```
+
+Puis lancez `claude` depuis la racine d'un projet pour ouvrir une session interactive.
+
+## Ce que Claude Code peut faire
+
+- Lire, écrire, éditer des fichiers avec un diff validé
+- Exécuter des commandes shell (avec confirmation ou en mode plus permissif)
+- Chercher dans le code (ripgrep intégré)
+- Créer des commits, ouvrir des PR via `gh`
+- Se connecter à des serveurs MCP (bases de données, Jira, Figma, etc.)
+
+<Callout type="tip" title="Approuvez, ne déléguez pas à l'aveugle">
+Claude Code demande votre accord avant chaque action à effet secondaire (édition, commande, push). Utilisez les modes de permission pour équilibrer confort et sécurité selon le contexte.
+</Callout>
+
+## CLAUDE.md : la mémoire du projet
+
+Placez un fichier `CLAUDE.md` à la racine de votre projet. Son contenu est injecté automatiquement dans chaque session — conventions, stack, commandes utiles. C'est le premier levier pour rendre Claude Code efficace sur votre code.

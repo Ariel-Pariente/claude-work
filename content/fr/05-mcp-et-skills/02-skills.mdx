@@ -1,0 +1,68 @@
+---
+title: "Skills : capacités packagées"
+description: "Des dossiers auto-contenus d'instructions et de scripts qui étendent les capacités de Claude pour un domaine précis."
+category: "mcp-et-skills"
+order: 2
+lastUpdated: "2026-04-18"
+version: "Claude Opus 4.7"
+tags: ["skills", "claude-code", "avancé"]
+---
+
+Une **Skill** est un dossier qui packageet des instructions, des scripts et des ressources pour résoudre un type de tâche. Claude charge la skill à la demande quand elle est pertinente — un peu comme un expert qui ouvre le bon manuel avant d'intervenir.
+
+## Structure d'une Skill
+
+```
+my-skill/
+├── SKILL.md           # instructions + frontmatter (name, description)
+├── scripts/
+│   └── helper.py      # scripts exécutables
+└── assets/
+    └── template.docx  # ressources statiques
+```
+
+Le frontmatter de `SKILL.md` contient un `name` et surtout une `description` claire : c'est ce qui permet à Claude de décider si la skill est pertinente pour la tâche en cours.
+
+```md
+---
+name: pdf-reports
+description: Use when the user asks to generate a PDF report from structured data. Produces A4 reports with cover, TOC and charts.
+---
+
+# Generating PDF reports
+
+Steps:
+1. Parse the user's data...
+2. Use the template in `assets/template.html`...
+```
+
+## Où les Skills fonctionnent
+
+<Comparison
+  leftTitle="Claude Code"
+  rightTitle="Claude.ai / API"
+  items={[
+    { label: "Skills locales (dossier)", left: true, right: false },
+    { label: "Skills managées (org)", left: true, right: true },
+    { label: "Exécution de scripts", left: true, right: "Via code interpreter" }
+  ]}
+/>
+
+## Skills vs Slash commands
+
+| | Slash command | Skill |
+|---|---|---|
+| Déclenchement | Explicite (`/<nom>`) | Automatique, si pertinent |
+| Forme | Un fichier Markdown | Dossier avec assets |
+| Portée | Un prompt réutilisable | Un domaine de compétence |
+
+<Callout type="tip" title="Quand écrire une Skill ?">
+Dès qu'une tâche revient régulièrement, implique plusieurs étapes, et nécessite des ressources externes (templates, données, scripts). Une bonne skill épargne du contexte à Claude et fiabilise les résultats.
+</Callout>
+
+## Écrire une skill efficace
+
+- **Description précise** : Claude ne chargera pas la skill si la description est vague.
+- **Instructions progressives** : commencez par un tour d'horizon, puis détaillez.
+- **Exemples** : toujours mieux que des règles abstraites.
+- **Références** : pointez vers les assets, ne recopiez pas leur contenu dans SKILL.md.

@@ -1,0 +1,74 @@
+---
+title: "Prompt Caching"
+description: "Mettre en cache les parties stables de votre prompt pour diviser coûts et latence sur les appels répétés."
+category: "api"
+order: 2
+lastUpdated: "2026-04-18"
+version: "Claude Opus 4.7"
+tags: ["api", "performance", "coûts"]
+---
+
+Le **prompt caching** permet à Claude de réutiliser le travail de traitement d'une partie de prompt entre plusieurs appels. Résultat : les tokens en cache coûtent **~10× moins cher** et sont traités beaucoup plus vite.
+
+## Quand l'utiliser ?
+
+Dès qu'une partie de votre prompt est stable et réutilisée :
+
+- Un long system prompt avec instructions détaillées
+- Un contexte documentaire (RAG, connaissances persistantes)
+- Des exemples few-shot longs
+- L'historique d'une conversation qui s'allonge
+
+## Comment activer le cache
+
+Ajoutez `cache_control` sur les blocs que vous voulez mettre en cache :
+
+```ts
+const message = await client.messages.create({
+  model: 'claude-opus-4-7',
+  max_tokens: 1024,
+  system: [
+    {
+      type: 'text',
+      text: 'Tu es un assistant juridique spécialisé en droit français...',
+      cache_control: { type: 'ephemeral' }
+    }
+  ],
+  messages: [
+    { role: 'user', content: 'Résume l\'article 1240 du Code civil.' }
+  ]
+});
+```
+
+## Règles importantes
+
+<Comparison
+  leftTitle="Token en cache hit"
+  rightTitle="Token standard"
+  items={[
+    { label: "Coût relatif", left: "~10% du prix input", right: "100%" },
+    { label: "Latence", left: "Bien plus faible", right: "Standard" },
+    { label: "TTL par défaut", left: "5 minutes", right: "N/A" }
+  ]}
+/>
+
+<Callout type="warning" title="TTL de 5 minutes">
+Le cache expire 5 minutes après le dernier hit. Si vos appels sont trop espacés, le cache se rafraîchit (= coût d'écriture) au lieu d'être réutilisé. Pour les besoins plus longs, il existe un TTL étendu (1h) en option.
+</Callout>
+
+## Mesurer l'impact
+
+L'objet de réponse contient les compteurs de cache :
+
+```json
+{
+  "usage": {
+    "cache_creation_input_tokens": 2048,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 120,
+    "output_tokens": 340
+  }
+}
+```
+
+Un bon indicateur de santé : le ratio `cache_read / (cache_read + cache_creation)`. En production, visez > 80 %.

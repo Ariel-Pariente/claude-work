@@ -1,0 +1,63 @@
+---
+title: "MCP : Model Context Protocol"
+description: "Le protocole ouvert qui permet à Claude de se connecter à des outils externes — bases de données, APIs, services SaaS — sans code custom."
+category: "mcp-et-skills"
+order: 1
+lastUpdated: "2026-04-18"
+version: "Claude Opus 4.7"
+tags: ["mcp", "intégrations", "avancé"]
+---
+
+**MCP** (Model Context Protocol) est un protocole ouvert standardisé par Anthropic. Il définit comment un modèle d'IA communique avec des **serveurs** qui exposent des outils, des ressources ou des prompts.
+
+## Analogie
+
+MCP est à Claude ce que USB est à un ordinateur : un connecteur standard. N'importe quel service qui expose un serveur MCP devient utilisable par Claude — sans écrire de code d'intégration côté client.
+
+## Architecture
+
+```
+┌────────────┐      MCP       ┌──────────────────┐
+│ Claude     │ ◄────────────► │ Serveur MCP      │
+│ (client)   │   JSON-RPC     │ (votre service)  │
+└────────────┘                └──────────────────┘
+```
+
+Le client (Claude.ai, Claude Code, ou une app custom) appelle le serveur pour :
+
+- **Tools** — fonctions appelables (lister des tickets Jira, exécuter une requête SQL)
+- **Resources** — documents consultables (contenu de fichiers, pages de wiki)
+- **Prompts** — templates réutilisables exposés par le serveur
+
+## Exemples de serveurs MCP existants
+
+<FeatureCard
+  title="@modelcontextprotocol/server-filesystem"
+  description="Donne à Claude accès à un dossier local en lecture/écriture."
+/>
+
+<FeatureCard
+  title="Serveurs officiels"
+  description="Slack, GitHub, Linear, Google Drive, Postgres — voir modelcontextprotocol.io."
+/>
+
+## Configurer MCP dans Claude Code
+
+```json
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/Users/ariel/docs"]
+    }
+  }
+}
+```
+
+<Callout type="tip" title="MCP vs Tool Use">
+**Tool Use** de l'API définit des outils ad hoc pour un seul appel. **MCP** définit un serveur persistant, standardisé, réutilisable par plusieurs clients. Choisissez MCP quand l'intégration est durable.
+</Callout>
+
+## Écrire son propre serveur MCP
+
+Anthropic publie des SDK en Python et TypeScript. Un serveur MCP minimal fait moins de 50 lignes. Voir [modelcontextprotocol.io](https://modelcontextprotocol.io) pour les guides officiels.

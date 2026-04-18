@@ -1,0 +1,37 @@
+{
+  "site": {
+    "title": "Claude Docs",
+    "tagline": "Apprendre Claude, de A à Z"
+  },
+  "nav": {
+    "home": "Accueil",
+    "docs": "Documentation",
+    "search": "Rechercher",
+    "searchPlaceholder": "Rechercher dans la documentation...",
+    "toggleTheme": "Changer le thème",
+    "language": "Langue",
+    "tableOfContents": "Sur cette page"
+  },
+  "home": {
+    "heroTitle": "La documentation pédagogique de Claude",
+    "heroSubtitle": "Un parcours structuré pour maîtriser Claude.ai, l'API, Claude Code, MCP, Skills et plus encore.",
+    "ctaStart": "Commencer",
+    "ctaBrowse": "Parcourir les cours",
+    "pathsTitle": "Parcours suggérés",
+    "pathBeginnerTitle": "Débutant",
+    "pathBeginnerDesc": "Découvrir Claude, l'interface Claude.ai, les Projects et Artifacts.",
+    "pathAdvancedTitle": "Avancé",
+    "pathAdvancedDesc": "API, Claude Code, MCP, Skills et automatisation."
+  },
+  "article": {
+    "lastUpdated": "Mis à jour le",
+    "version": "Version",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "translationPending": "Traduction en cours — contenu affiché en français",
+    "onThisPage": "Sur cette page"
+  },
+  "footer": {
+    "madeWith": "Documentation pédagogique communautaire"
+  }
+}

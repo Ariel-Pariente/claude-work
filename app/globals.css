@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --primary: 24 95% 53%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 24 95% 53%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --primary: 24 95% 53%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 24 95% 53%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+}
+
+/* MDX prose styling */
+.prose-doc {
+  @apply text-foreground;
+}
+.prose-doc h1 {
+  @apply text-4xl font-bold tracking-tight mt-2 mb-6;
+}
+.prose-doc h2 {
+  @apply text-2xl font-semibold tracking-tight mt-10 mb-4 pb-2 border-b border-border scroll-mt-24;
+}
+.prose-doc h3 {
+  @apply text-xl font-semibold tracking-tight mt-8 mb-3 scroll-mt-24;
+}
+.prose-doc p {
+  @apply leading-7 my-4;
+}
+.prose-doc a {
+  @apply text-primary underline-offset-4 hover:underline;
+}
+.prose-doc ul {
+  @apply my-4 ml-6 list-disc [&>li]:mt-2;
+}
+.prose-doc ol {
+  @apply my-4 ml-6 list-decimal [&>li]:mt-2;
+}
+.prose-doc blockquote {
+  @apply mt-4 border-l-2 border-primary pl-4 italic text-muted-foreground;
+}
+.prose-doc code:not(pre code) {
+  @apply relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm;
+}
+.prose-doc pre {
+  @apply my-4 overflow-x-auto rounded-lg border bg-card p-4 text-sm;
+}
+.prose-doc pre code {
+  @apply bg-transparent p-0 font-mono text-sm;
+}
+.prose-doc table {
+  @apply w-full my-6 border-collapse text-sm;
+}
+.prose-doc th {
+  @apply border px-4 py-2 text-left font-semibold bg-muted;
+}
+.prose-doc td {
+  @apply border px-4 py-2;
+}
+.prose-doc hr {
+  @apply my-8 border-border;
+}
+
+/* rehype-pretty-code */
+.prose-doc [data-rehype-pretty-code-figure] pre {
+  @apply px-0;
+}
+.prose-doc [data-rehype-pretty-code-figure] code {
+  @apply grid min-w-full break-words rounded-none border-0 bg-transparent p-0 text-sm;
+  counter-reset: line;
+}
+.prose-doc [data-rehype-pretty-code-figure] code[data-line-numbers] > [data-line]::before {
+  counter-increment: line;
+  content: counter(line);
+  @apply mr-4 inline-block w-4 text-right text-muted-foreground;
+}
+.prose-doc [data-rehype-pretty-code-figure] [data-line] {
+  @apply border-l-2 border-l-transparent px-4 py-0.5;
+}
