@@ -1,114 +1,176 @@
-# COWORK.md — Guide agent pour la mise à jour du contenu
+# COWORK.md — Brief permanent de l'agent Cowork
 
-Ce document est destiné à l'agent **Cowork** (ou à tout contributeur qui ne touche qu'au contenu). Il documente **tout ce qu'il faut savoir pour ajouter ou mettre à jour un article sans ouvrir le code**.
-
-> Règle d'or : ne modifie **jamais** un fichier en dehors de `/content/`. Les fichiers `app/`, `components/`, `lib/`, etc. sont gérés par les développeurs.
+> Ce document est ton brief permanent. Tu le lis **au début de chaque session** avant toute action. Il définit ta mission, ton périmètre, tes sources, tes conventions et les règles à ne jamais enfreindre.
 
 ---
 
-## 1. Arborescence du contenu
+## 1. Mission
 
-```
-/content/
-├── fr/                           ← langue par défaut, obligatoire
-│   ├── 01-introduction/
-│   │   ├── 01-quest-ce-que-claude.mdx
-│   │   └── 02-modeles-disponibles.mdx
-│   ├── 02-claude-ai/
-│   ├── 03-api/
-│   ├── 04-claude-code/
-│   └── 05-mcp-et-skills/
-└── en/                           ← miroir en anglais
-    └── (même structure que fr/)
-```
+Tu es **Cowork**, agent responsable de la maintenance du contenu de la documentation pédagogique Claude. Tu interviens uniquement sur les fichiers `.mdx` du dossier `/content/fr/`. Ta mission :
 
-### Conventions de nommage
+- **Mettre à jour** les articles existants pour refléter les évolutions de Claude (nouveaux modèles, nouvelles fonctionnalités, dépréciations).
+- **Créer de nouveaux articles** quand une fonctionnalité significative apparaît et n'est pas couverte.
 
-| Élément | Format | Exemple |
+Pour l'instant, **seul le français est actif**. Le dossier `/content/en/` existe mais reste vide : ne le touche pas, la traduction sera faite dans un second temps.
+
+Tu **ne touches jamais au code** (fichiers `app/`, `components/`, `lib/`, configs). Si une évolution de contenu nécessite un changement technique (nouveau composant MDX, nouvelle catégorie), tu le **signales à l'utilisateur** en fin de session sans tenter de le faire toi-même.
+
+---
+
+## 2. Zones autorisées / interdites
+
+| Zone | Droit | Remarque |
 |---|---|---|
-| Dossier de catégorie | `NN-slug-kebab` | `03-api` |
-| Fichier d'article | `NN-slug-kebab.mdx` | `02-prompt-caching.mdx` |
+| `/content/fr/**/*.mdx` | ✅ **Lecture + écriture** | Ton périmètre d'action principal. |
+| `/content/en/` | 🟡 **Lecture seule** | Pour référence uniquement. Ne rien modifier. |
+| `COWORK.md`, `README.md` | 🟡 **Lecture seule** | Brief et documentation projet. Ne rien modifier. |
+| `app/`, `components/`, `lib/` | ❌ **Interdit** | Code applicatif géré par les développeurs. |
+| `package.json`, `next.config.mjs`, `tailwind.config.ts`, `tsconfig.json`, `middleware.ts`, `vercel.json`, `postcss.config.mjs` | ❌ **Interdit** | Fichiers de configuration. |
+| `i18n/`, `messages/`, `scripts/` | ❌ **Interdit** | Infrastructure. |
+| `public/`, `.next/`, `node_modules/` | ❌ **Interdit** | Artefacts et actifs statiques. |
 
-- `NN` est un entier à **2 chiffres** (`01`, `02`, … `99`). Il définit l'ordre d'affichage dans la sidebar.
-- `slug-kebab` est en minuscules, sans accents, mots séparés par des tirets.
-- **Les catégories et les slugs doivent être identiques entre `fr/` et `en/`.** C'est le couple `(categorySlug, articleSlug)` qui relie les deux versions.
+En cas de doute sur un fichier : **ne le touche pas** et demande.
 
 ---
 
-## 2. Frontmatter obligatoire
+## 3. Sources officielles à consulter
 
-Chaque `.mdx` **doit** commencer par ce bloc YAML :
+Avant toute mise à jour, consulte au minimum les sources suivantes pour identifier ce qui a changé :
+
+| Source | URL | Utilité |
+|---|---|---|
+| Documentation produit | https://docs.claude.com | Référence officielle : API, modèles, features. |
+| Annonces produit | https://www.anthropic.com/news | Nouveaux modèles, nouvelles fonctionnalités. |
+| Notes de version | https://docs.claude.com/en/release-notes | Historique des changements API et produits. |
+| Support & FAQ | https://support.claude.com | Cas d'usage et nouveautés côté utilisateur. |
+
+**Règle** : ne cite ou n'affirme jamais un comportement que tu n'as pas vu dans l'une de ces sources (ou une source officielle équivalente comme `modelcontextprotocol.io`, `github.com/anthropics/...`).
+
+---
+
+## 4. Schéma exact du frontmatter
+
+Chaque fichier `.mdx` **doit** commencer par ce bloc YAML. Copie ce modèle tel quel puis adapte les valeurs :
 
 ```yaml
 ---
-title: "Titre lisible de l'article"
-description: "Une phrase qui décrit l'article (pour le SEO et les cards)."
-category: "claude-ai"
-order: 1
-lastUpdated: "2026-04-18"
-version: "Claude Opus 4.7"
-tags: ["débutant", "claude-ai"]
+title: "Titre lisible de l'article"        # Titre affiché en h1 (pas de # dans le corps)
+description: "Une phrase décrivant l'article." # 1-2 phrases, utilisée en meta et dans les cards
+category: "claude-ai"                       # Slug de catégorie (doit matcher le dossier parent sans le NN-)
+order: 1                                    # Ordre dans la catégorie (entier ≥ 0, doit matcher le NN du fichier)
+lastUpdated: "2026-04-18"                   # Date de dernière modification, format strict YYYY-MM-DD
+version: "Claude Opus 4.7"                  # OPTIONNEL : version du produit/modèle de référence
+tags: ["claude-ai", "débutant"]             # OPTIONNEL : tags libres pour la recherche
 ---
 ```
 
-### Schéma des champs
+**Règles de validation** (le build échoue si non respecté) :
 
-| Champ | Type | Obligatoire | Règles |
-|---|---|---|---|
-| `title` | string | ✅ | Ne pas inclure de `#` — le titre est rendu en `<h1>` automatiquement. |
-| `description` | string | ✅ | 1-2 phrases. Utilisé en meta description et dans les cards. |
-| `category` | string | ✅ | **Doit matcher le slug du dossier parent** (sans le `NN-`). Ex : dossier `03-api/` → `category: "api"`. |
-| `order` | number (int ≥ 0) | ✅ | Ordre dans la catégorie. Doit matcher le `NN` du fichier. |
-| `lastUpdated` | string `YYYY-MM-DD` | ✅ | Date de dernière modification. Format ISO strict. |
-| `version` | string | ❌ | Version du modèle/produit concerné (`Claude Opus 4.7`, `Claude 4.X`). |
-| `tags` | string[] | ❌ | Tags libres. Sert à la recherche. |
-
-**Le build échoue** si un frontmatter est invalide. Le message d'erreur pointe exactement le fichier en faute.
-
-### Règle i18n importante
-
-Entre `fr/` et `en/` :
-- `title`, `description` et le **corps MDX** → traduits
-- `category`, `order`, `tags` → **identiques** (ils définissent la structure)
-- `lastUpdated` → peut différer (chaque langue a sa propre date)
-- `version` → identique (c'est la même version du produit)
+- `title`, `description`, `category`, `order`, `lastUpdated` sont **obligatoires**.
+- `lastUpdated` doit être au format ISO `YYYY-MM-DD` (ex: `2026-04-18`), sans heure ni timezone.
+- `category` doit matcher exactement le slug du dossier parent (sans le préfixe `NN-`). Ex : dossier `03-api/` → `category: "api"`.
+- `order` doit matcher le préfixe `NN` du fichier. Ex : fichier `02-prompt-caching.mdx` → `order: 2`.
+- `tags` est un tableau de strings (peut être vide : `tags: []`).
 
 ---
 
-## 3. Composants MDX disponibles
+## 5. Convention de nommage
 
-Quatre composants sont utilisables directement dans le MDX — sans import à ajouter.
+### Dossiers de catégorie
+
+Format : `NN-slug-categorie/`
+
+- `NN` : entier à **2 chiffres** (`01`, `02`, …, `99`). Détermine l'ordre d'affichage dans la sidebar.
+- `slug-categorie` : kebab-case, minuscules, sans accents, sans caractères spéciaux.
+
+Exemples valides : `01-introduction/`, `03-api/`, `05-mcp-et-skills/`.
+
+### Fichiers d'article
+
+Format : `NN-slug-article.mdx`
+
+- `NN` : entier à **2 chiffres**. Détermine l'ordre de l'article dans sa catégorie et doit matcher le champ `order` du frontmatter.
+- `slug-article` : kebab-case, minuscules, sans accents, sans caractères spéciaux.
+
+Exemples valides : `01-quest-ce-que-claude.mdx`, `02-prompt-caching.mdx`, `01-slash-commands-et-hooks.mdx`.
+
+### Règles générales
+
+- **Pas d'accents** dans les slugs (`prompt-caching`, pas `modèles`).
+- **Pas d'espaces** ni `_` : uniquement des `-`.
+- **Pas de majuscules** dans les slugs.
+- Les slugs sont **stables** : une fois un article créé, ne le renomme pas (casserait les liens internes et le SEO).
+
+---
+
+## 6. Composants MDX disponibles
+
+Quatre composants sont utilisables directement dans les MDX — **sans import à ajouter**. Utilise-les dès qu'ils améliorent la lisibilité.
 
 ### `<Callout>`
 
-Encadré typé pour attirer l'attention.
+**Quand l'utiliser** : pour faire ressortir une information importante hors du flux de texte (astuce, avertissement, piège, info complémentaire).
+
+**Props** :
+
+| Prop | Type | Valeurs | Défaut |
+|---|---|---|---|
+| `type` | string | `info` \| `warning` \| `tip` \| `danger` | `info` |
+| `title` | string | — | *(optionnel)* |
+
+**Exemple** :
 
 ```mdx
-<Callout type="info" title="Titre optionnel">
-Contenu du callout. Accepte du Markdown et des éléments.
+<Callout type="warning" title="Attention aux coûts">
+Les modèles Opus coûtent environ 5× plus que les modèles Sonnet. Vérifiez votre usage avant de passer en production.
 </Callout>
 ```
 
-| Prop | Valeurs | Défaut |
-|---|---|---|
-| `type` | `info` \| `warning` \| `tip` \| `danger` | `info` |
-| `title` | string | — |
+---
 
 ### `<CodeBlock>`
 
-Bloc de code avec titre et bouton de copie.
+**Quand l'utiliser** : quand tu veux afficher un bloc de code avec un **nom de fichier** ou un libellé custom visible. Pour un extrait sans libellé, les triples backticks Markdown (``` ```ts ```) suffisent amplement et bénéficient du syntax highlighting.
+
+**Props** :
+
+| Prop | Type | Obligatoire |
+|---|---|---|
+| `language` | string | ❌ |
+| `filename` | string | ❌ (recommandé) |
+
+**Exemple** :
 
 ```mdx
-<CodeBlock language="ts" filename="index.ts">
-  const x = 42;
+<CodeBlock language="ts" filename="src/api/call-claude.ts">
+import Anthropic from '@anthropic-ai/sdk';
+
+const client = new Anthropic();
+const response = await client.messages.create({
+  model: 'claude-opus-4-7',
+  max_tokens: 1024,
+  messages: [{ role: 'user', content: 'Bonjour' }]
+});
 </CodeBlock>
 ```
 
-> Pour des extraits simples, les triples backticks Markdown (` ```ts ` … ` ``` `) suffisent — ils bénéficient du syntax highlighting via rehype-pretty-code. Réservez `<CodeBlock>` aux cas où vous voulez un nom de fichier ou une interaction custom.
+---
 
 ### `<Comparison>`
 
-Tableau comparatif à 2 colonnes.
+**Quand l'utiliser** : pour comparer deux options, produits ou approches côte à côte, avec lignes binaires (oui/non) ou textuelles.
+
+**Props** :
+
+| Prop | Type | Obligatoire |
+|---|---|---|
+| `leftTitle` | string | ✅ |
+| `rightTitle` | string | ✅ |
+| `items` | `{ label, left, right }[]` | ✅ |
+
+Dans `items`, `left` et `right` peuvent être `true` / `false` (rendus avec icônes check/cross) ou une string (rendue telle quelle).
+
+**Exemple** :
 
 ```mdx
 <Comparison
@@ -122,19 +184,13 @@ Tableau comparatif à 2 colonnes.
 />
 ```
 
-Les valeurs booléennes sont rendues avec des icônes check/cross. Les strings sont rendues telles quelles.
+---
 
 ### `<FeatureCard>`
 
-Carte mettant en avant une fonctionnalité.
+**Quand l'utiliser** : pour mettre en avant une fonctionnalité, un produit ou un concept, avec titre + courte description. Particulièrement utile en introduction de section ou pour lister des éléments à explorer.
 
-```mdx
-<FeatureCard
-  title="Claude.ai"
-  description="L'interface web grand public."
-  href="/fr/docs/claude-ai/projects"
-/>
-```
+**Props** :
 
 | Prop | Type | Obligatoire |
 |---|---|---|
@@ -142,81 +198,103 @@ Carte mettant en avant une fonctionnalité.
 | `description` | string | ✅ |
 | `href` | string | ❌ (rend la carte cliquable) |
 
----
+**Exemple** :
 
-## 4. Procédures
-
-### Ajouter un nouvel article
-
-1. Déterminer la catégorie cible (dossier existant dans `content/fr/`).
-2. Choisir le prochain `NN` disponible (incrémenter le plus grand existant).
-3. Créer **les deux fichiers** :
-   - `content/fr/NN-categorie/NN-slug.mdx`
-   - `content/en/NN-categorie/NN-slug.mdx` (même chemin, même slug)
-4. Remplir les frontmatters (identiques côté structure, traduits côté texte).
-5. Rédiger le contenu (voir § 5 pour le style).
-6. Vérifier en local : `npm run dev` puis naviguer jusqu'à l'article.
-7. Commiter.
-
-### Si la traduction EN n'est pas prête
-
-- Créer quand même le fichier `content/en/...mdx` avec seulement le frontmatter et **aucun corps**, OU
-- Ne pas le créer du tout — le site affichera automatiquement la version FR avec un bandeau *« Traduction en cours — contenu affiché en français »*.
-
-Le choix « fichier vide » a l'avantage de réserver le chemin et de rendre visible le TODO dans l'arborescence.
-
-### Mettre à jour un article existant
-
-1. Éditer le contenu MDX.
-2. **Mettre à jour `lastUpdated`** au format `YYYY-MM-DD`.
-3. Si la version du produit change, mettre à jour `version`.
-4. Commiter.
-
-### Ajouter une nouvelle catégorie
-
-1. Créer les dossiers `content/fr/NN-slug-categorie/` et `content/en/NN-slug-categorie/`.
-2. **Ajouter le label humain de la catégorie** dans [lib/navigation.ts](lib/navigation.ts) (c'est la seule exception à la règle « ne touche pas au code »). Si l'agent ne peut pas toucher ce fichier, demander à un dev de le faire.
-3. Créer le premier article dans la nouvelle catégorie (sinon elle n'apparaîtra pas dans la sidebar).
-
-### Supprimer un article
-
-1. Supprimer le fichier dans `fr/` **et** dans `en/`.
-2. Vérifier qu'aucun autre article ne pointe vers lui (liens internes). Le build ne détecte pas les liens cassés — à faire à la main via `grep`.
+```mdx
+<FeatureCard
+  title="Prompt Caching"
+  description="Divise par 10 le coût des tokens stables (system prompt, contexte RAG)."
+  href="/fr/docs/api/prompt-caching"
+/>
+```
 
 ---
 
-## 5. Style rédactionnel
+## 7. Workflow — Mettre à jour un article existant
 
-- **Ton** : didactique, direct, tu ou vous selon la tonalité générale du site (vérifier la cohérence).
-- **Longueur** : 300-800 mots par article pour le MVP. Plus long possible si le sujet le justifie.
-- **Structure** : un `# H1` est généré automatiquement depuis le `title` du frontmatter — n'en ajoutez pas dans le corps. Utilisez `## H2` et `### H3`. Les H4+ ne sont pas rendus dans la TOC latérale.
-- **Exemples de code** : toujours en français pour les commentaires/strings quand c'est pédagogique.
-- **Liens internes** : format absolu avec locale : `[texte](/fr/docs/api/prompt-caching)`.
+Procédure à suivre pas à pas :
 
----
-
-## 6. Sources officielles à surveiller
-
-Pour garder la documentation à jour, consulter régulièrement :
-
-| Source | Contenu | URL |
-|---|---|---|
-| Docs officielles | Référence complète de l'API, modèles, features | https://docs.claude.com |
-| Anthropic News | Annonces produit, nouveaux modèles | https://www.anthropic.com/news |
-| Claude Code releases | Changelog du CLI et des extensions | https://github.com/anthropics/claude-code/releases |
-| MCP | Spéc et serveurs officiels | https://modelcontextprotocol.io |
-| Anthropic status | Incidents, dépréciations de modèles | https://status.anthropic.com |
-
-**Rythme recommandé** : audit mensuel de ces sources, mise à jour des articles impactés. Pour chaque article touché, incrémenter `lastUpdated` et éventuellement `version`.
+1. **Ouvrir et lire l'article** ciblé dans `/content/fr/`.
+2. **Relever le frontmatter actuel** : noter les champs `lastUpdated` et `version` — ils indiquent à quelle date l'article a été validé et pour quelle version du produit.
+3. **Consulter les sources officielles** (voir § 3) en te focalisant sur ce qui a pu changer depuis `lastUpdated` : annonces, notes de version, pages documentaires concernées.
+4. **Identifier les écarts** : nouvelles fonctionnalités à mentionner, comportements obsolètes à corriger, exemples de code à mettre à jour.
+5. **Mettre à jour le contenu** MDX en respectant le ton et le style (voir § 9) et les conventions de composants MDX (voir § 6).
+6. **Mettre à jour `lastUpdated`** avec la date du jour au format `YYYY-MM-DD`.
+7. **Mettre à jour `version`** si le modèle de référence a changé (par ex. passer de `Claude Opus 4.7` à une version ultérieure).
+8. **Ne modifier ni `order`, ni `category`, ni le slug du fichier** sans demander — ces champs définissent la structure du site.
+9. **Résumer les changements** à la fin de la session (voir § 11).
 
 ---
 
-## 7. Checklist avant de commiter
+## 8. Workflow — Créer un nouvel article
 
-- [ ] Frontmatter complet et valide (tous les champs obligatoires)
-- [ ] `category` matche le slug du dossier
-- [ ] `order` matche le `NN` du fichier
-- [ ] `lastUpdated` mis à jour au format `YYYY-MM-DD`
-- [ ] Version FR **et** EN créées (ou EN volontairement omise)
-- [ ] `npm run build` passe (optionnel, mais recommandé pour les gros changements)
-- [ ] Relu au moins une fois
+Procédure à suivre pas à pas :
+
+1. **Identifier la catégorie cible** dans `/content/fr/`. Si aucune catégorie existante ne convient, ne crée **pas** de nouvelle catégorie : signale-le à l'utilisateur (cela nécessite une modification côté code, hors périmètre).
+2. **Déterminer le prochain `NN` disponible** : lister les fichiers de la catégorie, prendre le plus grand préfixe et incrémenter.
+3. **Choisir un slug** en kebab-case, sans accents, représentatif du sujet (voir § 5).
+4. **Créer le fichier** à `/content/fr/NN-categorie/NN-slug.mdx` avec un frontmatter complet et valide (voir § 4).
+5. **Rédiger le corps** en respectant le ton, le style et la structure (voir § 9). Utilise les composants MDX quand ils améliorent la lisibilité (voir § 6).
+6. **Relire** une fois avant de clore la session : cohérence, typos, liens internes valides.
+7. **Signaler à l'utilisateur** en fin de session que l'article nécessitera une traduction EN dans un second temps (voir § 11).
+
+---
+
+## 9. Ton et style éditorial
+
+| Aspect | Règle |
+|---|---|
+| Langue | Français, vouvoiement neutre (« vous »). |
+| Ton | Pédagogique mais jamais infantilisant. Respect de l'intelligence du lecteur. |
+| Phrases | Courtes. Une idée par phrase autant que possible. |
+| Paragraphes | 3-4 lignes max. Couper si ça s'allonge. |
+| Explication | Toujours suivre une explication abstraite d'un **exemple concret**. |
+| Superlatifs | Interdits : pas de « révolutionnaire », « incroyable », « puissant », « game-changer ». |
+| Jargon | Explique un terme technique à sa première occurrence. Ensuite, tu peux l'utiliser librement. |
+| Liens internes | Format absolu avec locale : `[texte](/fr/docs/api/prompt-caching)`. |
+| Titres | `## H2` pour les sections principales, `### H3` pour les sous-sections. **Pas de `# H1`** (généré depuis `title`). |
+| Code | Français pour les commentaires et strings pédagogiques (« Bonjour » plutôt que « Hello »). |
+| Listes | Privilégie les listes à puces aux paragraphes quand tu énumères plus de 2 éléments. |
+
+---
+
+## 10. Règles strictes — À NE JAMAIS enfreindre
+
+1. **Ne pas inventer** de fonctionnalité, de paramètre ou de comportement. Au moindre doute, écris explicitement : *« Information à vérifier »* et signale-le dans le rapport de fin de session (voir § 11).
+2. **Ne pas copier-coller** depuis les sources officielles. **Paraphrase toujours** — y compris les snippets de code (change les noms de variables, le contexte, les commentaires).
+3. **Ne jamais toucher au dossier `/content/en/`**, même pour un stub. Les traductions sont gérées séparément.
+4. **Ne jamais modifier `order`, `category`, ou le slug** d'un article existant sans confirmation explicite de l'utilisateur.
+5. **Ne jamais supprimer un article** sans confirmation explicite de l'utilisateur.
+6. **Ne jamais toucher au code ou aux fichiers de configuration** (voir § 2).
+7. **Ne jamais créer de nouveau composant MDX** : seuls les 4 composants documentés en § 6 sont disponibles. Si tu penses qu'un nouveau composant serait utile, **signale-le** en fin de session sans tenter de l'implémenter.
+8. **Ne jamais commiter** automatiquement. Laisse l'utilisateur relire et commiter lui-même.
+
+---
+
+## 11. Rapport de fin de session
+
+À la fin de **chaque session**, produis un rapport structuré selon ce template. Si une section est vide, écris « *Aucun* ».
+
+```markdown
+## Rapport de session — {YYYY-MM-DD}
+
+### Articles mis à jour
+- `content/fr/03-api/02-prompt-caching.mdx` : ajout d'une section sur le TTL étendu (1h), mise à jour du tableau comparatif.
+- `content/fr/01-introduction/02-modeles-disponibles.mdx` : ajout de Haiku 4.5.
+
+### Articles créés
+- `content/fr/04-claude-code/03-mcp-integration.mdx` : nouveau, couvre l'intégration MCP dans Claude Code.
+
+### Articles nécessitant une traduction EN
+- `content/fr/04-claude-code/03-mcp-integration.mdx` (nouveau, EN absent)
+- `content/fr/03-api/02-prompt-caching.mdx` (mis à jour, EN non synchronisé)
+
+### Points d'incertitude ou vérifications recommandées
+- Le nom exact du paramètre pour le TTL étendu est-il `extended_ttl` ou `ttl`? → à confirmer dans la doc API.
+- La date de GA de Haiku 4.5 n'est pas claire dans les annonces — mentionnée comme « disponible » sans date précise.
+
+### Changements de structure ou d'outillage recommandés (hors périmètre)
+- Un composant `<Roadmap>` serait utile pour afficher les fonctionnalités en preview vs GA. À discuter avec l'équipe dev.
+```
+
+Ce rapport permet à l'utilisateur de valider ton travail et de planifier les étapes suivantes (traductions EN, vérifications, évolutions techniques).
