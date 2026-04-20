@@ -8,6 +8,20 @@ const nextConfig = {
   pageExtensions: ['ts', 'tsx'],
   experimental: {
     mdxRs: false
+  },
+  async redirects() {
+    return [
+      {
+        source: '/:locale(fr|en)/docs',
+        destination: '/:locale/cours/claude',
+        permanent: true
+      },
+      {
+        source: '/:locale(fr|en)/docs/:slug*',
+        destination: '/:locale/cours/claude/:slug*',
+        permanent: true
+      }
+    ];
   }
 };
 

@@ -1,37 +1,74 @@
 {
   "site": {
-    "title": "Claude Docs",
-    "tagline": "Learn Claude, from A to Z"
+    "title": "Sinkkai",
+    "tagline": "AI learning platform"
   },
   "nav": {
     "home": "Home",
-    "docs": "Documentation",
+    "courses": "Courses",
+    "allCourses": "All courses",
     "search": "Search",
-    "searchPlaceholder": "Search the documentation...",
+    "searchPlaceholder": "Search courses...",
     "toggleTheme": "Toggle theme",
     "language": "Language",
     "tableOfContents": "On this page"
   },
   "home": {
-    "heroTitle": "The educational documentation for Claude",
-    "heroSubtitle": "A structured path to master Claude.ai, the API, Claude Code, MCP, Skills, and more.",
-    "ctaStart": "Get started",
+    "heroTitle": "Learn AI, the practical way",
+    "heroSubtitle": "A training platform covering AI end-to-end: models, API, agents, RAG, tooling. Hands-on courses, always up to date.",
     "ctaBrowse": "Browse courses",
-    "pathsTitle": "Suggested paths",
-    "pathBeginnerTitle": "Beginner",
-    "pathBeginnerDesc": "Discover Claude, the Claude.ai interface, Projects and Artifacts.",
-    "pathAdvancedTitle": "Advanced",
-    "pathAdvancedDesc": "API, Claude Code, MCP, Skills and automation."
+    "ctaStart": "Get started",
+    "featuredTitle": "Available courses",
+    "whyTitle": "Why this site?",
+    "whyMissionTitle": "Hands-on courses",
+    "whyMissionDesc": "No theory for theory's sake. Every course brings you to build something real.",
+    "whyApproachTitle": "Always fresh",
+    "whyApproachDesc": "The field moves fast. Courses are updated as real product releases happen.",
+    "whyStructuredTitle": "Structured and progressive",
+    "whyStructuredDesc": "Clear paths, level by level. You always know where you stand and where you're heading."
+  },
+  "catalog": {
+    "title": "Courses",
+    "subtitle": "All available and upcoming training modules.",
+    "searchPlaceholder": "Search a course...",
+    "filterByLevel": "Level",
+    "filterByStatus": "Status",
+    "filterByTag": "Tag",
+    "all": "All",
+    "noResults": "No course matches these filters.",
+    "articlesCount": "{count, plural, one {# article} other {# articles}}",
+    "comingSoonTitle": "Coming soon",
+    "comingSoonDesc": "The courses below are in preparation."
+  },
+  "module": {
+    "startCourse": "Start the course",
+    "tableOfContents": "Course outline",
+    "duration": "Estimated duration",
+    "level": "Level",
+    "articles": "Articles",
+    "prerequisites": "Prerequisites",
+    "noPrerequisites": "None"
   },
   "article": {
     "lastUpdated": "Last updated",
     "version": "Version",
+    "readingTime": "min read",
     "previous": "Previous",
     "next": "Next",
     "translationPending": "Translation in progress — French content shown",
     "onThisPage": "On this page"
   },
+  "level": {
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced"
+  },
+  "status": {
+    "draft": "Draft",
+    "published": "Published",
+    "coming-soon": "Coming soon"
+  },
   "footer": {
-    "madeWith": "Community educational documentation"
+    "madeWith": "AI learning platform"
   }
 }

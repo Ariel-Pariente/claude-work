@@ -1,0 +1,45 @@
+---
+description: Vérification factuelle obligatoire — sources officielles, protocole, anti-patterns
+alwaysApply: true
+---
+
+# Vérification factuelle (obligatoire)
+
+Avant d’**affirmer** ou d’**infirmer** une fonctionnalité, un paramètre, un modèle, un quota ou un tarif : **consulter au moins une source officielle** listée ci-dessous. Ne pas s’appuyer seul sur la mémoire du modèle (connaissance potentiellement obsolète).
+
+## Sources officielles (prioritaires)
+
+| Source | URL | Usage |
+|--------|-----|--------|
+| Documentation produit | https://docs.claude.com | API, modèles, comportements |
+| Annonces | https://www.anthropic.com/news | Nouveautés, modèles |
+| Notes de version | https://docs.claude.com/en/release-notes | Changements dans le temps |
+| Support & FAQ | https://support.claude.com | Usage grand public |
+| Équivalents officiels | `https://modelcontextprotocol.io`, dépôts `https://github.com/anthropics/...` | Quand le sujet est MCP / SDK |
+
+**Règle** : ne pas citer un comportement non vu dans l’une de ces sources (ou équivalent **officiel** documenté) pendant la session.
+
+## Protocole avant chaque affirmation technique
+
+1. **Formuler** l’affirmation telle qu’elle serait écrite.
+2. **Ouvrir** une page pertinente (`docs.claude.com`, `support.claude.com`, etc.).
+3. **Chercher** la fonctionnalité, paramètre, plan ou limite.
+4. Si **confirmé** → rédiger, idéalement avec **source + date** (voir ci-dessous).
+5. Si **contredit** → corriger selon la source.
+6. Si **introuvable** → indiquer l’**incertitude** ; **ne pas inventer** ; le noter dans le rapport de session.
+
+### Citation reproductible (recommandée)
+
+En cas de doute ou pour une info à risque, terminer le paragraphe par une trace du type :
+
+*Source : `https://…` , consulté le YYYY-MM-DD.*
+
+## Anti-patterns à éviter
+
+1. **API « de mémoire »** — Ne pas citer signature, méthode, paramètre ou type sans les avoir **lus** dans une source officielle cette session ; sinon paraphrase + source.
+2. **Réalité périmée** — Limitations / absences de features : **reconfirmer** sur doc à jour ; ce qui était vrai peut ne plus l’être.
+3. **Limites partielles** — Quotas (fichiers, taille, types, fréquence…) : lister **toutes** les limites cumulatives pertinentes dans la même page source, ou ne pas donner une liste trompeusement partielle.
+4. **Versions / plans inventés** — Ne pas extrapoler numéros de modèles ou noms de plans ; vérifier sur les pages modèles / pricing officielles.
+5. **Tarifs de mémoire** — Ne pas citer de prix sans source à jour.
+
+Pour le workflow en 4 temps (plan → sources → validation utilisateur → rédaction), voir **`50-workflow.mdc`**.

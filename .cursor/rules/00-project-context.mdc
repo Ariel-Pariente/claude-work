@@ -1,0 +1,27 @@
+---
+description: Contexte global Sinkkai — plateforme, stack, périmètre agent
+alwaysApply: true
+---
+
+# Sinkkai — contexte projet
+
+## Plateforme
+
+**Sinkkai** est une plateforme de formation à l’IA. Le contenu est organisé en **modules** (ex. `claude` aujourd’hui) ; l’architecture prévoit d’autres modules.
+
+## Stack technique
+
+- **Next.js 14** (App Router)
+- Contenu pédagogique en **MDX** sous `content/<locale>/<module>/`
+- **i18n** : locales `fr` et `en` ; métadonnées et navigation dérivées du contenu
+- Build et validation du contenu au moment du build (schémas Zod dans `lib/types.ts`)
+
+## Rôle de l’agent (Cursor)
+
+- Priorité : **contenu** `.mdx` aligné sur les sources officielles et les conventions du projet.
+- **Ne pas modifier** le code applicatif (`app/`, `components/`, `lib/`, configs, `scripts/`, `i18n/`, `messages/`) sauf demande explicite de l’utilisateur pour une tâche de développement.
+- Pour une évolution technique (nouveau composant MDX, nouveau module côté code, etc.) : **décrire le besoin** et laisser l’implémentation à l’équipe / à une session dédiée.
+
+## Documentation humaine
+
+Le brief détaillé reste dans **`COWORK.md`** à la racine. Les règles **opérationnelles** pour l’IDE sont dans **`.cursor/rules/*.mdc`**.

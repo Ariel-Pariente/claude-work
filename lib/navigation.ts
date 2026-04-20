@@ -1,4 +1,4 @@
-import { getAllArticles } from './content';
+import { getAllArticles, getModule } from './content';
 import type { CategoryNode } from './types';
 
 const CATEGORY_LABELS_FR: Record<string, string> = {
@@ -22,8 +22,11 @@ export function categoryLabel(slug: string, locale: string): string {
   return map[slug] ?? slug.replace(/-/g, ' ');
 }
 
-export function buildNavigation(locale: string): CategoryNode[] {
-  const articles = getAllArticles(locale);
+export function buildNavigation(
+  locale: string,
+  moduleId: string
+): CategoryNode[] {
+  const articles = getAllArticles(locale, moduleId);
   const byCategory = new Map<string, CategoryNode>();
 
   for (const article of articles) {
@@ -42,8 +45,10 @@ export function buildNavigation(locale: string): CategoryNode[] {
       title: article.frontmatter.title,
       description: article.frontmatter.description,
       order: article.frontmatter.order,
-      href: `/${locale}/docs/${article.slug.join('/')}`,
-      lastUpdated: article.frontmatter.lastUpdated
+      href: `/${locale}/cours/${article.slug.join('/')}`,
+      lastUpdated: article.frontmatter.lastUpdated,
+      level: article.frontmatter.level,
+      estimatedReadingTime: article.estimatedReadingTime
     });
   }
 
@@ -54,4 +59,9 @@ export function buildNavigation(locale: string): CategoryNode[] {
     c.articles.sort((a, b) => a.order - b.order);
   }
   return categories;
+}
+
+export function moduleNavTitle(locale: string, moduleId: string): string {
+  const mod = getModule(locale, moduleId);
+  return mod?.meta.title ?? moduleId;
 }

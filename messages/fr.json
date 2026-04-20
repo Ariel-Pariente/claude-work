@@ -1,37 +1,74 @@
 {
   "site": {
-    "title": "Claude Docs",
-    "tagline": "Apprendre Claude, de A à Z"
+    "title": "Sinkkai",
+    "tagline": "Plateforme de formation IA"
   },
   "nav": {
     "home": "Accueil",
-    "docs": "Documentation",
+    "courses": "Cours",
+    "allCourses": "Tous les cours",
     "search": "Rechercher",
-    "searchPlaceholder": "Rechercher dans la documentation...",
+    "searchPlaceholder": "Rechercher dans les cours...",
     "toggleTheme": "Changer le thème",
     "language": "Langue",
     "tableOfContents": "Sur cette page"
   },
   "home": {
-    "heroTitle": "La documentation pédagogique de Claude",
-    "heroSubtitle": "Un parcours structuré pour maîtriser Claude.ai, l'API, Claude Code, MCP, Skills et plus encore.",
+    "heroTitle": "Apprendre l'IA concrètement",
+    "heroSubtitle": "Une plateforme de formation à l'IA : modèles, API, agents, RAG, outils. Cours pratiques, toujours à jour.",
+    "ctaBrowse": "Explorer les cours",
     "ctaStart": "Commencer",
-    "ctaBrowse": "Parcourir les cours",
-    "pathsTitle": "Parcours suggérés",
-    "pathBeginnerTitle": "Débutant",
-    "pathBeginnerDesc": "Découvrir Claude, l'interface Claude.ai, les Projects et Artifacts.",
-    "pathAdvancedTitle": "Avancé",
-    "pathAdvancedDesc": "API, Claude Code, MCP, Skills et automatisation."
+    "featuredTitle": "Cours disponibles",
+    "whyTitle": "Pourquoi ce site ?",
+    "whyMissionTitle": "Des cours pratiques",
+    "whyMissionDesc": "Pas de théorie pour la théorie. Chaque cours t'amène à construire quelque chose de concret.",
+    "whyApproachTitle": "Toujours à jour",
+    "whyApproachDesc": "Le domaine bouge vite. Les cours sont actualisés au rythme des vraies sorties produit.",
+    "whyStructuredTitle": "Structuré et progressif",
+    "whyStructuredDesc": "Des parcours balisés niveau par niveau. Tu sais où tu en es et où tu vas."
+  },
+  "catalog": {
+    "title": "Cours",
+    "subtitle": "Tous les modules de formation disponibles et à venir.",
+    "searchPlaceholder": "Chercher un cours...",
+    "filterByLevel": "Niveau",
+    "filterByStatus": "Statut",
+    "filterByTag": "Tag",
+    "all": "Tous",
+    "noResults": "Aucun cours ne correspond à ces filtres.",
+    "articlesCount": "{count, plural, one {# article} other {# articles}}",
+    "comingSoonTitle": "Bientôt disponible",
+    "comingSoonDesc": "Les cours ci-dessous sont en préparation."
+  },
+  "module": {
+    "startCourse": "Commencer le cours",
+    "tableOfContents": "Programme du cours",
+    "duration": "Durée estimée",
+    "level": "Niveau",
+    "articles": "Articles",
+    "prerequisites": "Prérequis",
+    "noPrerequisites": "Aucun"
   },
   "article": {
     "lastUpdated": "Mis à jour le",
     "version": "Version",
+    "readingTime": "min de lecture",
     "previous": "Précédent",
     "next": "Suivant",
     "translationPending": "Traduction en cours — contenu affiché en français",
     "onThisPage": "Sur cette page"
   },
+  "level": {
+    "beginner": "Débutant",
+    "intermediate": "Intermédiaire",
+    "advanced": "Avancé"
+  },
+  "status": {
+    "draft": "Brouillon",
+    "published": "Publié",
+    "coming-soon": "Bientôt disponible"
+  },
   "footer": {
-    "madeWith": "Documentation pédagogique communautaire"
+    "madeWith": "Plateforme de formation à l'IA"
   }
 }

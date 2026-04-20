@@ -20,6 +20,10 @@ const config: Config = {
         ring: 'hsl(var(--ring))',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
+        surface: 'hsl(var(--surface))',
+        tertiary: {
+          foreground: 'hsl(var(--text-tertiary))'
+        },
         primary: {
           DEFAULT: 'hsl(var(--primary))',
           foreground: 'hsl(var(--primary-foreground))'
@@ -34,7 +38,8 @@ const config: Config = {
         },
         accent: {
           DEFAULT: 'hsl(var(--accent))',
-          foreground: 'hsl(var(--accent-foreground))'
+          foreground: 'hsl(var(--accent-foreground))',
+          hover: 'hsl(var(--accent-hover))'
         },
         destructive: {
           DEFAULT: 'hsl(var(--destructive))',
@@ -45,10 +50,21 @@ const config: Config = {
           foreground: 'hsl(var(--card-foreground))'
         }
       },
+      fontFamily: {
+        sans: ['var(--font-inter)', 'var(--font-geist-sans)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-geist-sans)', 'var(--font-inter)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-geist-mono)', 'ui-monospace', 'monospace']
+      },
       borderRadius: {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)'
+      },
+      transitionTimingFunction: {
+        sinkkai: 'cubic-bezier(0.16, 1, 0.3, 1)'
+      },
+      transitionDuration: {
+        '150': '150ms'
       },
       typography: {
         DEFAULT: {

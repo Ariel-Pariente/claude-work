@@ -3,44 +3,115 @@
 @tailwind utilities;
 
 @layer base {
+  /* ---------- Sinkkai (default) ---------- */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
+    --background: 60 6% 98%;
+    --surface: 0 0% 100%;
+    --foreground: 0 0% 4%;
+    --text-secondary: 240 4% 34%;
+    --text-tertiary: 240 4% 65%;
+    --border: 240 5% 90%;
+    --input: 240 5% 90%;
+
+    --accent: 226 71% 40%;
+    --accent-hover: 224 76% 33%;
+    --accent-foreground: 0 0% 100%;
+
+    --primary: 226 71% 40%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 0 0% 4%;
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 34%;
+
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --primary: 24 95% 53%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
+    --card-foreground: 0 0% 4%;
+
+    --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 24 95% 53%;
+    --ring: 226 71% 40%;
+
     --radius: 0.5rem;
   }
 
   .dark {
-    --background: 240 10% 3.9%;
+    --background: 240 6% 4%;
+    --surface: 240 4% 10%;
     --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
+    --text-secondary: 240 4% 65%;
+    --text-tertiary: 240 4% 47%;
+    --border: 240 4% 16%;
+    --input: 240 4% 16%;
+
+    --accent: 213 94% 68%;
+    --accent-hover: 213 97% 78%;
+    --accent-foreground: 240 6% 4%;
+
+    --primary: 213 94% 68%;
+    --primary-foreground: 240 6% 4%;
+    --secondary: 240 4% 13%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 4% 13%;
+    --muted-foreground: 240 4% 65%;
+
+    --card: 240 4% 10%;
     --card-foreground: 0 0% 98%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 98%;
+    --ring: 213 94% 68%;
+  }
+
+  /* ---------- Claude (scoped override) ---------- */
+  [data-theme='claude'] {
+    --background: 0 0% 100%;
+    --surface: 0 0% 100%;
+    --foreground: 240 10% 4%;
+    --text-secondary: 240 4% 46%;
+    --text-tertiary: 240 5% 60%;
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+
+    --accent: 24 95% 53%;
+    --accent-hover: 24 95% 45%;
+    --accent-foreground: 0 0% 98%;
+
     --primary: 24 95% 53%;
     --primary-foreground: 0 0% 98%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 10% 4%;
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 46%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 4%;
+
+    --ring: 24 95% 53%;
+  }
+
+  .dark [data-theme='claude'] {
+    --background: 240 10% 4%;
+    --surface: 240 10% 4%;
+    --foreground: 0 0% 98%;
+    --text-secondary: 240 5% 65%;
+    --text-tertiary: 240 5% 50%;
+    --border: 240 4% 16%;
+    --input: 240 4% 16%;
+
+    --accent: 24 95% 53%;
+    --accent-hover: 24 95% 60%;
     --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
+
+    --primary: 24 95% 53%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4% 16%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 4% 16%;
+    --muted-foreground: 240 5% 65%;
+
+    --card: 240 10% 4%;
+    --card-foreground: 0 0% 98%;
+
     --ring: 24 95% 53%;
   }
 }
@@ -51,28 +122,163 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-feature-settings: 'rlig' 1, 'calt' 1;
+    font-feature-settings: 'rlig' 1, 'calt' 1, 'ss01' 1, 'cv11' 1;
+    position: relative;
+  }
+
+  /* ---------- Global noise grain (subtle, 3% light / 4% dark) ---------- */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.2 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    background-size: 160px 160px;
+  }
+  .dark body::before {
+    opacity: 0.04;
+  }
+
+  /* Lift site content above the noise layer */
+  body > * {
+    position: relative;
+    z-index: 1;
   }
 }
 
-/* MDX prose styling */
+/* ---------- Sinkkai utilities ---------- */
+@layer utilities {
+  /* Dot grid (landing). Usage: wrap content in a relative container and
+     place <div class="sinkkai-dots" /> behind it. */
+  .sinkkai-dots {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(
+      circle,
+      hsl(var(--text-tertiary) / 0.22) 1px,
+      transparent 1px
+    );
+    background-size: 32px 32px;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.8) 40%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.8) 40%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+  .dark .sinkkai-dots {
+    background-image: radial-gradient(
+      circle,
+      hsl(var(--text-tertiary) / 0.35) 1px,
+      transparent 1px
+    );
+  }
+
+  /* ---------- Home landing (beige + soft type; homepage only) ---------- */
+  .sinkkai-home {
+    --background: 38 42% 96%;
+    --surface: 40 38% 98%;
+    --foreground: 28 28% 18%;
+    --text-secondary: 30 14% 34%;
+    --text-tertiary: 32 10% 52%;
+    --border: 34 24% 86%;
+    --input: 34 22% 90%;
+
+    --accent: 22 46% 42%;
+    --accent-hover: 22 48% 36%;
+    --accent-foreground: 40 40% 98%;
+
+    --primary: 22 46% 42%;
+    --primary-foreground: 40 40% 98%;
+    --secondary: 36 32% 92%;
+    --secondary-foreground: 28 28% 18%;
+    --muted: 36 28% 92%;
+    --muted-foreground: 30 12% 40%;
+
+    --card: 40 45% 99%;
+    --card-foreground: 28 28% 18%;
+
+    --destructive: 0 62% 48%;
+    --destructive-foreground: 0 0% 98%;
+    --ring: 22 46% 42%;
+
+    --radius: 0.85rem;
+
+    font-family: var(--font-home-sans), var(--font-inter), system-ui, sans-serif;
+  }
+
+  .sinkkai-home :is(h1, h2, h3, .font-display) {
+    font-family: var(--font-home-display), var(--font-home-sans), system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02em !important;
+  }
+
+  .sinkkai-home .font-mono {
+    font-family: var(--font-home-sans), var(--font-inter), system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dark .sinkkai-home {
+    --background: 26 18% 12%;
+    --surface: 26 16% 14%;
+    --foreground: 40 35% 94%;
+    --text-secondary: 36 12% 72%;
+    --text-tertiary: 32 10% 52%;
+    --border: 28 14% 22%;
+    --input: 28 14% 22%;
+
+    --accent: 28 55% 58%;
+    --accent-hover: 28 55% 52%;
+    --accent-foreground: 26 18% 10%;
+
+    --primary: 28 55% 58%;
+    --primary-foreground: 26 18% 10%;
+    --secondary: 26 14% 20%;
+    --secondary-foreground: 40 35% 94%;
+    --muted: 26 14% 20%;
+    --muted-foreground: 36 12% 72%;
+
+    --card: 26 16% 16%;
+    --card-foreground: 40 35% 94%;
+
+    --ring: 28 55% 58%;
+  }
+
+  /* Focus ring (Sinkkai accessibility baseline) */
+  .sinkkai-focus {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--accent))] focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+}
+
+/* ---------- MDX prose (used in Claude module articles only) ---------- */
 .prose-doc {
   @apply text-foreground;
 }
 .prose-doc h1 {
-  @apply text-4xl font-bold tracking-tight mt-2 mb-6;
+  @apply text-4xl font-semibold tracking-tight mt-2 mb-6 font-display;
+  letter-spacing: -0.03em;
 }
 .prose-doc h2 {
-  @apply text-2xl font-semibold tracking-tight mt-10 mb-4 pb-2 border-b border-border scroll-mt-24;
+  @apply text-2xl font-semibold tracking-tight mt-10 mb-4 pb-2 border-b border-border scroll-mt-24 font-display;
+  letter-spacing: -0.02em;
 }
 .prose-doc h3 {
-  @apply text-xl font-semibold tracking-tight mt-8 mb-3 scroll-mt-24;
+  @apply text-xl font-semibold tracking-tight mt-8 mb-3 scroll-mt-24 font-display;
 }
 .prose-doc p {
   @apply leading-7 my-4;
 }
 .prose-doc a {
-  @apply text-primary underline-offset-4 hover:underline;
+  @apply text-[hsl(var(--accent))] underline-offset-4 hover:underline;
 }
 .prose-doc ul {
   @apply my-4 ml-6 list-disc [&>li]:mt-2;
@@ -81,7 +287,7 @@
   @apply my-4 ml-6 list-decimal [&>li]:mt-2;
 }
 .prose-doc blockquote {
-  @apply mt-4 border-l-2 border-primary pl-4 italic text-muted-foreground;
+  @apply mt-4 border-l-2 border-[hsl(var(--accent))] pl-4 italic text-muted-foreground;
 }
 .prose-doc code:not(pre code) {
   @apply relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm;

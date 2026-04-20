@@ -1,34 +1,32 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { BookOpen } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { SearchDialog } from './SearchDialog';
+import { SinkkaiLogo } from '@/components/brand/SinkkaiLogo';
 
 export function SiteHeader({ locale }: { locale: string }) {
   const t = useTranslations('nav');
-  const tSite = useTranslations('site');
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur">
-      <div className="container flex h-14 items-center gap-4">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur">
+      <div className="container flex h-14 items-center gap-6">
         <Link
           href={`/${locale}`}
-          className="flex items-center gap-2 font-semibold"
+          className="inline-flex items-center text-foreground transition-colors duration-150 ease-sinkkai hover:text-[hsl(var(--accent))]"
         >
-          <BookOpen className="h-5 w-5 text-primary" />
-          <span>{tSite('title')}</span>
+          <SinkkaiLogo size="md" />
         </Link>
-        <nav className="hidden items-center gap-4 text-sm md:flex">
+        <nav className="hidden items-center gap-5 text-sm md:flex">
           <Link
-            href={`/${locale}/docs/introduction/quest-ce-que-claude`}
-            className="text-muted-foreground hover:text-foreground"
+            href={`/${locale}/cours`}
+            className="text-[hsl(var(--text-secondary))] transition-colors duration-150 ease-sinkkai hover:text-foreground"
           >
-            {t('docs')}
+            {t('courses')}
           </Link>
         </nav>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-1">
           <SearchDialog
             locale={locale}
             placeholder={t('searchPlaceholder')}

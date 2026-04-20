@@ -1,0 +1,38 @@
+---
+description: Périmètre fichiers MDX — où écrire, où ne pas toucher, nommage
+globs:
+  - content/**/*.mdx
+alwaysApply: false
+---
+
+# Édition du contenu MDX
+
+## Zones autorisées en écriture
+
+- **`content/fr/<module-id>/`** : articles et `_module.mdx` — périmètre principal de maintenance pédagogique.
+- Articles : `content/fr/<module>/<NN-categorie>/<NN-slug>.mdx`
+- Module : `content/fr/<module>/_module.mdx`
+
+## Zones interdites ou restreintes
+
+| Zone | Règle |
+|------|--------|
+| **`content/en/**`** | **Lecture seule** (stubs / traductions ultérieures). Ne pas modifier sans instruction explicite. |
+| **`app/`**, **`components/`**, **`lib/`** | Interdit pour la maintenance « contenu seul ». |
+| **Config** (`package.json`, `next.config.mjs`, `tailwind.config.ts`, `tsconfig.json`, `middleware.ts`, `vercel.json`, `postcss.config.mjs`, etc.) | Interdit sans tâche dev explicite. |
+| **`i18n/`**, **`messages/`**, **`scripts/`** | Infrastructure — ne pas toucher pour du simple contenu. |
+| **`public/`**, **`.next/`**, **`node_modules/`** | Ne pas utiliser comme zone d’édition courante. |
+| **Nouveau dossier `content/<locale>/<nouveau-module>/`** | Hors périmètre autonome : réservé à l’utilisateur / dev (voir `COWORK.md` §13). |
+| **Nouvelle catégorie** `content/fr/<module>/NN-nouvelle-cat/` | **Sur demande** (impact navigation) — validation utilisateur requise. |
+| **`COWORK.md`**, **`README.md`** | Lecture seule sauf demande explicite. |
+
+En cas de doute sur un chemin : **ne pas modifier** et demander.
+
+## Convention de nommage
+
+- **Module** : dossier `<module-id>/` en **kebab-case** uniquement (`claude`, `prompt-engineering`). **Pas** de préfixe `NN-` sur le dossier module ; l’ordre catalogue vient du champ `order` dans `_module.mdx`.
+- **Catégorie** : `NN-slug/` avec `NN` sur **2 chiffres** (`01`, `02`, …).
+- **Article** : `NN-slug-article.mdx` — `NN` sur 2 chiffres, aligné avec le champ `order` du frontmatter.
+- Slugs : **kebab-case**, minuscules, **sans accents**, pas d’espaces ni `_`, pas de majuscules dans les slugs.
+- Fichier réservé : **`_module.mdx`** uniquement à la racine du module ; pas d’autres fichiers `_*.mdx` arbitraires.
+- **Stabilité** : ne pas renommer module / article / slug sans accord (liens, SEO, prérequis).

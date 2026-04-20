@@ -7,7 +7,10 @@
       "Bash(npm view *)",
       "Bash(git fetch *)",
       "Bash(git add *)",
-      "Bash(git commit -m ' *)"
+      "Bash(git commit -m ' *)",
+      "Bash(git mv *)",
+      "Bash(git rm *)",
+      "Bash(npx tsx *)"
     ]
   }
 }

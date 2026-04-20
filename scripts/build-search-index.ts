@@ -20,8 +20,9 @@ function build() {
     for (const article of getAllArticles(locale)) {
       docs.push({
         locale,
+        moduleId: article.moduleId,
         slug: article.slug,
-        href: `/${locale}/docs/${article.slug.join('/')}`,
+        href: `/${locale}/cours/${article.slug.join('/')}`,
         title: article.frontmatter.title,
         description: article.frontmatter.description,
         category: article.categorySlug,

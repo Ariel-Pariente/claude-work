@@ -1,0 +1,53 @@
+---
+description: Workflow 4 temps pour affirmations techniques + template rapport de session
+alwaysApply: true
+---
+
+# Workflow — affirmations techniques (4 temps)
+
+Pour **toute** modification reposant sur une affirmation technique (API, paramètre, quota, version, comportement, prix), appliquer **dans l’ordre** :
+
+1. **Plan (sans fichier)** — Exposer en langage courant ce qui sera écrit ou modifié ; ne pas éditer encore.
+2. **Vérification sources** — Consulter une source officielle (voir `30-fact-checking.mdc`) ; rapporter **fait paraphrasé**, **URL complète** de la page, **date** de consultation.
+3. **Validation utilisateur** — **Ne pas rédiger** dans le contenu tant que l’utilisateur n’a pas validé explicitement les faits rapportés (retour à l’étape 2 si besoin).
+4. **Rédaction** — Modifier le(s) fichier(s) ; conserver la trace (source + date dans l’article si pertinent, ou dans le rapport de session).
+
+Pour les **mises à jour d’articles** et **créations** détaillées (étapes éditoriales), s’appuyer aussi sur **`COWORK.md`** §7 et §8.
+
+---
+
+# Rapport de fin de session (template)
+
+À produire en fin de session de travail contenu ; remplir chaque section (ou « *Aucun* »).
+
+```markdown
+## Rapport de session — {YYYY-MM-DD}
+
+### Articles mis à jour
+- …
+
+### Articles créés
+- …
+
+### Métadonnées de module mises à jour
+- …
+
+### Articles nécessitant une traduction EN
+- …
+
+### Sources consultées (OBLIGATOIRE)
+- `https://…` — consulté le YYYY-MM-DD — …
+- …
+
+### Points d'incertitude ou vérifications recommandées
+- …
+
+### Changements de structure ou d'outillage recommandés (hors périmètre)
+- …
+```
+
+## Règles de remplissage
+
+- **Sources consultées** : liste **obligatoire** ; chaque URL avec **date** ; de préférence **lien direct** vers la section utile, pas seulement la home.
+- Chaque **affirmation technique** des fichiers touchés doit être **traçable** vers au moins une URL listée (ou signalée comme non concluante).
+- **Ne pas commiter** automatiquement : laisser l’utilisateur relire et valider le commit.

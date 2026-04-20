@@ -1,0 +1,92 @@
+---
+description: Ton éditorial FR et composants MDX (Callout, CodeBlock, Comparison, FeatureCard)
+globs:
+  - content/**/*.mdx
+alwaysApply: false
+---
+
+# Ton et style (contenu FR)
+
+| Aspect | Règle |
+|--------|--------|
+| Langue | Français, **vouvoiement** neutre (« vous »). |
+| Ton | Pédagogique, **sans infantiliser** ; respecter l’intelligence du lecteur. |
+| Phrases | **Courtes** ; une idée par phrase lorsque possible. |
+| Paragraphes | Environ **3–4 lignes** max ; couper si trop long. |
+| Explication | Enchaîner **concept** puis **exemple concret**. |
+| Superlatifs | Éviter : « révolutionnaire », « incroyable », « game-changer », etc. |
+| Jargon | Expliquer à la **première occurrence** ; réutilisation libre ensuite. |
+| Liens internes | Chemins **absolus avec locale** : `[texte](/fr/cours/claude/...)` (adapter `fr` / `en` si un jour le contenu EN est édité). |
+| Titres MD | `##` sections, `###` sous-sections — **pas de `#`** (h1 issu du `title` du frontmatter). |
+| Code | Commentaires et chaînes pédagogiques en **français** quand c’est du contenu didactique. |
+| Listes | Préférer les listes à puces aux longs paragraphes pour **plus de 2** éléments. |
+
+Règles strictes complémentaires : **`COWORK.md`** §14 (pas d’invention, paraphrase des sources, pas de nouveau composant MDX sans discussion, etc.).
+
+---
+
+# Composants MDX disponibles
+
+Utilisables **sans import** dans les fichiers sous `content/`.
+
+## `<Callout>`
+
+Infos mises en avant (astuce, avertissement, piège).
+
+- `type` : `info` | `warning` | `tip` | `danger` (défaut : `info`)
+- `title` : string optionnelle
+
+```mdx
+<Callout type="warning" title="Attention aux coûts">
+Les modèles les plus grands peuvent coûter nettement plus cher que les modèles compacts. Vérifiez votre usage avant la production.
+</Callout>
+```
+
+## `<CodeBlock>`
+
+Bloc avec **nom de fichier** ou libellé visible ; sinon un bloc de code Markdown classique (fences à trois backticks) suffit.
+
+- `language` : optionnel
+- `filename` : optionnel (recommandé si titre de fichier)
+
+```mdx
+<CodeBlock language="ts" filename="src/api/example.ts">
+// exemple
+const x = 1;
+</CodeBlock>
+```
+
+## `<Comparison>`
+
+Deux colonnes, lignes comparatives.
+
+- `leftTitle`, `rightTitle` : obligatoires
+- `items` : `{ label, left, right }[]` — `left` / `right` : `true` / `false` (icônes) ou **string**
+
+```mdx
+<Comparison
+  leftTitle="Option A"
+  rightTitle="Option B"
+  items={[
+    { label: "Critère 1", left: true, right: false },
+    { label: "Critère 2", left: "Texte", right: "Autre" }
+  ]}
+/>
+```
+
+## `<FeatureCard>`
+
+Mise en avant titre + courte description ; `href` optionnel (carte cliquable).
+
+- `title`, `description` : obligatoires
+- `href` : optionnel
+
+```mdx
+<FeatureCard
+  title="Sujet important"
+  description="Une ligne qui résume l’angle pédagogique."
+  href="/fr/cours/claude/introduction/01-article-exemple"
+/>
+```
+
+**Seuls** ces composants documentés sont garantis côté rendu ; toute idée de nouveau composant → **signalement** en fin de session, pas d’implémentation autonome.

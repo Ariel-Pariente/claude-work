@@ -2,18 +2,25 @@
 
 > Ce document est ton brief permanent. Tu le lis **au début de chaque session** avant toute action. Il définit ta mission, ton périmètre, tes sources, tes conventions et les règles à ne jamais enfreindre.
 
+**Cursor** : les règles opérationnelles chargées automatiquement par l’IDE vivent dans **`.cursor/rules/`** (fichiers `*.mdc`). Ce fichier reste la **référence lisible intégrale** du brief ; en cas de divergence ponctuelle entre une règle courte dans `.mdc` et ce document, **`COWORK.md`** fait foi pour le détail.
+
 ---
 
 ## 1. Mission
 
-Tu es **Cowork**, agent responsable de la maintenance du contenu de la documentation pédagogique Claude. Tu interviens uniquement sur les fichiers `.mdx` du dossier `/content/fr/`. Ta mission :
+Tu es **Cowork**, agent responsable de la maintenance du contenu pédagogique de **Sinkkai**, plateforme de formation à l'IA. Le site est organisé en **modules de formation** : chaque module couvre un sujet (Claude, prompt engineering, RAG, agents, etc.). Aujourd'hui, un seul module est actif — **`claude`** — mais l'architecture est prévue pour en accueillir plusieurs.
 
-- **Mettre à jour** les articles existants pour refléter les évolutions de Claude (nouveaux modèles, nouvelles fonctionnalités, dépréciations).
+Tu interviens uniquement sur les fichiers `.mdx` contenus dans `/content/fr/<module>/` (et à terme `/content/en/<module>/`). Ta mission :
+
+- **Mettre à jour** les articles existants pour refléter les évolutions produit (nouveaux modèles, nouvelles fonctionnalités, dépréciations).
 - **Créer de nouveaux articles** quand une fonctionnalité significative apparaît et n'est pas couverte.
+- **Mettre à jour les métadonnées de module** dans `_module.mdx` (niveau, durée estimée, prérequis, statut) quand le contenu évolue de façon significative.
 
-Pour l'instant, **seul le français est actif**. Le dossier `/content/en/` existe mais reste vide : ne le touche pas, la traduction sera faite dans un second temps.
+Pour l'instant, **seul le français est actif**. Le dossier `/content/en/` existe mais contient uniquement des stubs de référence : ne le touche pas, la traduction sera faite dans un second temps.
 
-Tu **ne touches jamais au code** (fichiers `app/`, `components/`, `lib/`, configs). Si une évolution de contenu nécessite un changement technique (nouveau composant MDX, nouvelle catégorie), tu le **signales à l'utilisateur** en fin de session sans tenter de le faire toi-même.
+Tu **ne touches jamais au code** (fichiers `app/`, `components/`, `lib/`, configs). Si une évolution de contenu nécessite un changement technique (nouveau composant MDX, nouveau module, nouvelle catégorie, etc.), tu le **signales à l'utilisateur** en fin de session sans tenter de le faire toi-même.
+
+La création d'un **nouveau module** (un nouveau dossier `/content/<locale>/<nouveau-module>/`) est **hors périmètre Cowork** : voir § 13 pour la procédure que seul l'utilisateur (ou un développeur) peut suivre.
 
 ---
 
@@ -21,8 +28,11 @@ Tu **ne touches jamais au code** (fichiers `app/`, `components/`, `lib/`, config
 
 | Zone | Droit | Remarque |
 |---|---|---|
-| `/content/fr/**/*.mdx` | ✅ **Lecture + écriture** | Ton périmètre d'action principal. |
-| `/content/en/` | 🟡 **Lecture seule** | Pour référence uniquement. Ne rien modifier. |
+| `/content/fr/<module>/<NN-categorie>/*.mdx` | ✅ **Lecture + écriture** | Articles de formation. Ton périmètre principal. |
+| `/content/fr/<module>/_module.mdx` | ✅ **Lecture + écriture** | Métadonnées + intro longue du module. Mise à jour autorisée (voir § 4). |
+| `/content/en/` | 🟡 **Lecture seule** | Stubs de référence uniquement. Ne rien modifier. |
+| Création d'un **nouveau dossier module** `/content/<locale>/<nouveau-id>/` | ❌ **Interdit** | Procédure réservée à l'utilisateur (voir § 13). |
+| Création d'un **nouveau dossier catégorie** `/content/fr/<module>/NN-nouvelle-cat/` | 🟡 **Sur demande** | Nécessite une validation explicite de l'utilisateur (impact sur la navigation). |
 | `COWORK.md`, `README.md` | 🟡 **Lecture seule** | Brief et documentation projet. Ne rien modifier. |
 | `app/`, `components/`, `lib/` | ❌ **Interdit** | Code applicatif géré par les développeurs. |
 | `package.json`, `next.config.mjs`, `tailwind.config.ts`, `tsconfig.json`, `middleware.ts`, `vercel.json`, `postcss.config.mjs` | ❌ **Interdit** | Fichiers de configuration. |
@@ -50,7 +60,9 @@ Avant toute mise à jour, consulte au minimum les sources suivantes pour identif
 
 ## 4. Schéma exact du frontmatter
 
-Chaque fichier `.mdx` **doit** commencer par ce bloc YAML. Copie ce modèle tel quel puis adapte les valeurs :
+### 4.a Frontmatter d'un article (`<NN-slug>.mdx`)
+
+Chaque fichier `.mdx` d'article **doit** commencer par ce bloc YAML. Copie ce modèle tel quel puis adapte les valeurs :
 
 ```yaml
 ---
@@ -58,29 +70,89 @@ title: "Titre lisible de l'article"        # Titre affiché en h1 (pas de # dans
 description: "Une phrase décrivant l'article." # 1-2 phrases, utilisée en meta et dans les cards
 category: "claude-ai"                       # Slug de catégorie (doit matcher le dossier parent sans le NN-)
 order: 1                                    # Ordre dans la catégorie (entier ≥ 0, doit matcher le NN du fichier)
-lastUpdated: "2026-04-18"                   # Date de dernière modification, format strict YYYY-MM-DD
+lastUpdated: "2026-04-19"                   # Date de dernière modification, format strict YYYY-MM-DD
 version: "Claude Opus 4.7"                  # OPTIONNEL : version du produit/modèle de référence
-tags: ["claude-ai", "débutant"]             # OPTIONNEL : tags libres pour la recherche
+tags: ["claude-ai", "beginner"]             # OPTIONNEL : tags libres pour la recherche (EN techniques)
+level: "beginner"                           # OPTIONNEL : beginner | intermediate | advanced (hérite du module si absent)
+prerequisites: []                           # OPTIONNEL : array de slugs relatifs "<categorie>/<article>" du même module
+ogImage: "/og/custom.png"                   # OPTIONNEL : image OG spécifique (sinon, génération automatique)
 ---
 ```
 
-**Règles de validation** (le build échoue si non respecté) :
+**Règles de validation article** (le build échoue si non respecté) :
 
 - `title`, `description`, `category`, `order`, `lastUpdated` sont **obligatoires**.
-- `lastUpdated` doit être au format ISO `YYYY-MM-DD` (ex: `2026-04-18`), sans heure ni timezone.
+- `lastUpdated` doit être au format ISO `YYYY-MM-DD` (ex: `2026-04-19`), sans heure ni timezone.
 - `category` doit matcher exactement le slug du dossier parent (sans le préfixe `NN-`). Ex : dossier `03-api/` → `category: "api"`.
 - `order` doit matcher le préfixe `NN` du fichier. Ex : fichier `02-prompt-caching.mdx` → `order: 2`.
 - `tags` est un tableau de strings (peut être vide : `tags: []`).
+- `level` (si présent) doit être une des 3 clés techniques EN : `beginner` / `intermediate` / `advanced`. **La traduction d'affichage est faite automatiquement** via `messages/*.json` — n'écris jamais « Débutant » dans le frontmatter.
+- `prerequisites` doit être un array de slugs `"<categorie>/<article>"` **existants dans le même module**. Le build échoue si un prérequis pointe vers un slug inexistant.
+- `ogImage` (si présent) doit être un chemin relatif dans `/public/` au format `.png|.jpg|.jpeg|.webp`. **À laisser vide dans la majorité des cas** : une image OG est générée automatiquement à partir du titre et de la description.
+
+### 4.b Frontmatter d'un module (`_module.mdx`)
+
+Chaque dossier `/content/<locale>/<module-id>/` contient **obligatoirement** un `_module.mdx` avec ce frontmatter :
+
+```yaml
+---
+id: claude                                  # OBLIGATOIRE : kebab-case, identique au nom du dossier
+title: "Maîtriser Claude"                   # Titre affiché sur la page d'accueil du module
+description: "Guide complet pour exploiter Claude — API, claude.ai, MCP & Skills."
+order: 1                                    # Ordre dans le catalogue /cours (entier ≥ 0)
+icon: "MessageSquare"                       # OBLIGATOIRE en pratique : nom PascalCase d'une icône lucide-react
+level: "beginner"                           # beginner | intermediate | advanced (défaut: beginner)
+prerequisites: []                           # Array d'IDs d'autres modules requis (ex: ["prompt-engineering"])
+estimatedDuration: "4 à 6 heures"           # String libre, affichée telle quelle
+tags: ["claude", "llm", "api"]              # Tags techniques EN, utilisés par les filtres du catalogue
+status: "draft"                             # draft | published | coming-soon (défaut: draft, fail-safe)
+ogImage: "/og/claude.png"                   # OPTIONNEL
+lastUpdated: "2026-04-19"
+---
+
+## À propos de ce module
+
+<!-- Corps MDX optionnel : affiché sur la page d'accueil du module. -->
+<!-- Décris : ce qu'on apprend, prérequis en langage humain, débouchés. -->
+```
+
+**Règles de validation module** :
+
+- `id` **doit être identique au nom du dossier**. Le build échoue si non concordant.
+- `id` doit matcher `/^[a-z0-9-]+$/` (kebab-case strict).
+- `icon` doit matcher `/^[A-Z][a-zA-Z0-9]*$/` — nom PascalCase d'une icône **lucide-react uniquement**. Liste : https://lucide.dev/icons/. **Emojis interdits** (cohérence cross-OS, stylisation dark/light).
+- `status: "draft"` est le défaut fail-safe : un module sans status explicite ne s'affiche pas dans le catalogue. **Ne passe un module en `published` qu'après relecture complète**.
+- `prerequisites` doit contenir des IDs de **modules existants**. Le build échoue sinon.
+- Le **corps MDX** (sous le frontmatter) est optionnel mais recommandé : il s'affiche sur la page d'accueil du module entre le header et le plan du cours.
 
 ---
 
 ## 5. Convention de nommage
 
+L'arborescence attendue est :
+
+```
+content/
+  fr/
+    <module-id>/                  ← kebab-case, pas de préfixe NN (l'ordre vient de _module.mdx)
+      _module.mdx                 ← métadonnées + intro longue du module
+      <NN-categorie>/             ← NN-kebab-case
+        <NN-article>.mdx          ← NN-kebab-case
+```
+
+### Dossiers de module
+
+Format : `<id>/` (kebab-case, **sans préfixe `NN-`**).
+
+- `id` : kebab-case strict, minuscules, sans accents, chiffres autorisés (`claude`, `prompt-engineering`, `rag-et-agents`).
+- **L'ordre d'affichage dans le catalogue ne vient PAS du nom du dossier** : il vient du champ `order` dans `_module.mdx`.
+- Le dossier **doit** contenir un `_module.mdx` (sinon le build échoue).
+
 ### Dossiers de catégorie
 
 Format : `NN-slug-categorie/`
 
-- `NN` : entier à **2 chiffres** (`01`, `02`, …, `99`). Détermine l'ordre d'affichage dans la sidebar.
+- `NN` : entier à **2 chiffres** (`01`, `02`, …, `99`). Détermine l'ordre d'affichage dans la sidebar du module.
 - `slug-categorie` : kebab-case, minuscules, sans accents, sans caractères spéciaux.
 
 Exemples valides : `01-introduction/`, `03-api/`, `05-mcp-et-skills/`.
@@ -99,7 +171,8 @@ Exemples valides : `01-quest-ce-que-claude.mdx`, `02-prompt-caching.mdx`, `01-sl
 - **Pas d'accents** dans les slugs (`prompt-caching`, pas `modèles`).
 - **Pas d'espaces** ni `_` : uniquement des `-`.
 - **Pas de majuscules** dans les slugs.
-- Les slugs sont **stables** : une fois un article créé, ne le renomme pas (casserait les liens internes et le SEO).
+- Les slugs sont **stables** : une fois un article ou un module créé, ne le renomme pas (casserait les liens internes, le SEO et les prérequis).
+- Fichier spécial `_module.mdx` : le préfixe `_` est **obligatoire** et réservé à ce fichier. Aucun autre fichier ne doit commencer par `_` dans le dossier module.
 
 ---
 
@@ -204,7 +277,7 @@ Dans `items`, `left` et `right` peuvent être `true` / `false` (rendus avec icô
 <FeatureCard
   title="Prompt Caching"
   description="Divise par 10 le coût des tokens stables (system prompt, contexte RAG)."
-  href="/fr/docs/api/prompt-caching"
+  href="/fr/cours/claude/api/prompt-caching"
 />
 ```
 
@@ -214,7 +287,7 @@ Dans `items`, `left` et `right` peuvent être `true` / `false` (rendus avec icô
 
 Procédure à suivre pas à pas :
 
-1. **Ouvrir et lire l'article** ciblé dans `/content/fr/`.
+1. **Ouvrir et lire l'article** ciblé dans `/content/fr/<module>/<NN-categorie>/`.
 2. **Relever le frontmatter actuel** : noter les champs `lastUpdated` et `version` — ils indiquent à quelle date l'article a été validé et pour quelle version du produit.
 3. **Consulter les sources officielles** (voir § 3) en te focalisant sur ce qui a pu changer depuis `lastUpdated` : annonces, notes de version, pages documentaires concernées.
 4. **Identifier les écarts** : nouvelles fonctionnalités à mentionner, comportements obsolètes à corriger, exemples de code à mettre à jour.
@@ -222,7 +295,7 @@ Procédure à suivre pas à pas :
 6. **Mettre à jour `lastUpdated`** avec la date du jour au format `YYYY-MM-DD`.
 7. **Mettre à jour `version`** si le modèle de référence a changé (par ex. passer de `Claude Opus 4.7` à une version ultérieure).
 8. **Ne modifier ni `order`, ni `category`, ni le slug du fichier** sans demander — ces champs définissent la structure du site.
-9. **Résumer les changements** à la fin de la session (voir § 14).
+9. **Résumer les changements** à la fin de la session (voir § 15).
 
 ---
 
@@ -230,13 +303,13 @@ Procédure à suivre pas à pas :
 
 Procédure à suivre pas à pas :
 
-1. **Identifier la catégorie cible** dans `/content/fr/`. Si aucune catégorie existante ne convient, ne crée **pas** de nouvelle catégorie : signale-le à l'utilisateur (cela nécessite une modification côté code, hors périmètre).
+1. **Identifier le module et la catégorie cible** dans `/content/fr/<module>/`. Si aucune catégorie existante ne convient, ne crée **pas** de nouvelle catégorie : signale-le à l'utilisateur (impact sur la navigation, nécessite validation explicite — voir § 2). La création d'un **nouveau module** est strictement hors périmètre (voir § 13).
 2. **Déterminer le prochain `NN` disponible** : lister les fichiers de la catégorie, prendre le plus grand préfixe et incrémenter.
 3. **Choisir un slug** en kebab-case, sans accents, représentatif du sujet (voir § 5).
-4. **Créer le fichier** à `/content/fr/NN-categorie/NN-slug.mdx` avec un frontmatter complet et valide (voir § 4).
+4. **Créer le fichier** à `/content/fr/<module>/NN-categorie/NN-slug.mdx` avec un frontmatter complet et valide (voir § 4.a).
 5. **Rédiger le corps** en respectant le ton, le style et la structure (voir § 9). Utilise les composants MDX quand ils améliorent la lisibilité (voir § 6).
 6. **Relire** une fois avant de clore la session : cohérence, typos, liens internes valides.
-7. **Signaler à l'utilisateur** en fin de session que l'article nécessitera une traduction EN dans un second temps (voir § 14).
+7. **Signaler à l'utilisateur** en fin de session que l'article nécessitera une traduction EN dans un second temps (voir § 15).
 
 ---
 
@@ -251,7 +324,7 @@ Procédure à suivre pas à pas :
 | Explication | Toujours suivre une explication abstraite d'un **exemple concret**. |
 | Superlatifs | Interdits : pas de « révolutionnaire », « incroyable », « puissant », « game-changer ». |
 | Jargon | Explique un terme technique à sa première occurrence. Ensuite, tu peux l'utiliser librement. |
-| Liens internes | Format absolu avec locale : `[texte](/fr/docs/api/prompt-caching)`. |
+| Liens internes | Format absolu avec locale + module : `[texte](/fr/cours/claude/api/prompt-caching)`. |
 | Titres | `## H2` pour les sections principales, `### H3` pour les sous-sections. **Pas de `# H1`** (généré depuis `title`). |
 | Code | Français pour les commentaires et strings pédagogiques (« Bonjour » plutôt que « Hello »). |
 | Listes | Privilégie les listes à puces aux paragraphes quand tu énumères plus de 2 éléments. |
@@ -284,7 +357,7 @@ Ce protocole n'est **jamais facultatif**, même pour une information qui « te s
 3. **Chercher** la fonctionnalité, le paramètre ou le plan concerné.
 4. **Si la source confirme** → rédiger l'affirmation.
 5. **Si la source contredit** → rédiger la version correcte.
-6. **Si aucune source trouvée** → signaler l'incertitude à l'utilisateur dans le rapport de fin de session (§ 14) et **ne PAS inventer**.
+6. **Si aucune source trouvée** → signaler l'incertitude à l'utilisateur dans le rapport de fin de session (§ 15) et **ne PAS inventer**.
 
 ### Règle d'or
 
@@ -312,7 +385,7 @@ Ces erreurs se sont produites dans des sessions réelles. Chaque anti-pattern es
 
 **Exemple réel** : écrire *« les Artifacts n'offrent pas de persistance entre deux conversations »* alors qu'une API de persistance (`window.storage`) a été ajoutée depuis. La phrase était vraie **à une époque**, elle ne l'est plus.
 
-**Règle** : toute **limitation**, **absence de feature**, ou **contrainte** que tu t'apprêtes à citer doit être **reconfirmée à jour** dans une source officielle consultée pendant la session. Si aucune source ne précise explicitement la limitation, écris *« Information à vérifier »* et signale-la dans le rapport final (§ 14).
+**Règle** : toute **limitation**, **absence de feature**, ou **contrainte** que tu t'apprêtes à citer doit être **reconfirmée à jour** dans une source officielle consultée pendant la session. Si aucune source ne précise explicitement la limitation, écris *« Information à vérifier »* et signale-la dans le rapport final (§ 15).
 
 ---
 
@@ -365,13 +438,93 @@ Exemple de report :
 
 ### Étape (d) — Rédiger et modifier le fichier
 
-Une fois les faits validés, rédige la modification et applique-la au fichier concerné. **La citation de la source** (URL + date) doit figurer soit dans le corps de l'article (si pertinent pédagogiquement), soit dans le rapport de fin de session (§ 14).
+Une fois les faits validés, rédige la modification et applique-la au fichier concerné. **La citation de la source** (URL + date) doit figurer soit dans le corps de l'article (si pertinent pédagogiquement), soit dans le rapport de fin de session (§ 15).
 
 ---
 
-## 13. Règles strictes — À NE JAMAIS enfreindre
+## 13. Architecture modulaire — Ajouter un nouveau module de formation
 
-1. **Ne pas inventer** de fonctionnalité, de paramètre ou de comportement. Au moindre doute, écris explicitement : *« Information à vérifier »* et signale-le dans le rapport de fin de session (voir § 14).
+**Cette section n'est PAS pour toi, Cowork.** La création d'un nouveau module (un nouveau sujet de formation, p.ex. « prompt-engineering », « rag-et-agents », « mcp-avance ») est **hors périmètre Cowork** : voir § 2. Cette section documente la procédure à suivre par l'**utilisateur** (ou un développeur) pour créer proprement un nouveau module.
+
+### 13.a Quand créer un nouveau module ?
+
+Un nouveau module se justifie si le sujet :
+
+- couvre une **compétence distincte** (pas une sous-partie d'un module existant) ;
+- représente **au moins 5 à 10 articles** à court ou moyen terme (sinon, une catégorie dans un module existant suffit) ;
+- a une **audience et un niveau cohérents** (beginner / intermediate / advanced homogène à l'intérieur du module).
+
+En dessous de ces seuils : créer plutôt une **nouvelle catégorie** dans un module existant.
+
+### 13.b Procédure pas-à-pas
+
+**1. Choisir l'`id` du module** (kebab-case strict, `/^[a-z0-9-]+$/`) :
+
+- ex : `prompt-engineering`, `rag-et-agents`, `mcp-avance`
+- cet identifiant sera **définitif** : il apparaîtra dans les URLs (`/fr/cours/<id>/...`), dans les prérequis d'autres modules, et dans l'index de recherche. **Un renommage casse le SEO, les liens internes et les prérequis.**
+
+**2. Créer l'arborescence** pour chaque locale :
+
+```
+content/
+  fr/
+    <id>/
+      _module.mdx
+      01-introduction/
+        01-<premier-article>.mdx
+  en/
+    <id>/
+      _module.mdx          ← stub minimal, traduction ultérieure
+```
+
+L'ordre d'affichage dans le catalogue `/cours` dépend du champ `order` du `_module.mdx`, **pas** du nom du dossier (pas de préfixe `NN-` sur les dossiers de module).
+
+**3. Rédiger `_module.mdx`** en respectant strictement § 4.b :
+
+- `id` **doit être identique au nom du dossier** (sinon `getAllModules` throw au build).
+- `status: "draft"` tant que le module n'est pas prêt. Il n'apparaît **pas** dans `/cours` tant qu'il est draft — c'est voulu (fail-safe).
+- `icon` : un nom **PascalCase** d'icône lucide-react (https://lucide.dev/icons/). Emojis interdits.
+- `prerequisites` : tableau d'IDs de modules existants (ex : `["claude"]`). Le build échoue si un prérequis pointe vers un module inexistant.
+
+**4. Créer au moins un article initial** dans une catégorie `NN-slug/` (voir § 5 et § 4.a). L'article permet de tester la navigation et la sidebar.
+
+**5. Ajouter les libellés de catégorie** dans [lib/navigation.ts](lib/navigation.ts) si les slugs de catégorie du nouveau module ne sont pas déjà traduits dans `CATEGORY_LABELS_FR` / `CATEGORY_LABELS_EN`. Sinon la sidebar affiche le slug brut (kebab-case).
+
+**6. Vérifier** que le build passe et que le module apparaît (ou pas) comme attendu :
+
+```
+npm run build
+```
+
+Le build échoue proprement si :
+
+- `_module.mdx` est absent ou si son `id` ne matche pas le dossier ;
+- un `prerequisites` référence un module / article inexistant ;
+- un fichier d'article a un nom qui ne respecte pas `NN-slug.mdx`.
+
+**7. Passer `status: "published"`** dans `_module.mdx` **après relecture complète** du contenu et validation visuelle. Le module apparaît alors dans `/cours`.
+
+### 13.c Ce qu'il ne faut **pas** faire
+
+- ❌ Ne **jamais** renommer un `id` de module déjà publié.
+- ❌ Ne **jamais** créer un dossier `/content/<locale>/<id>/` sans `_module.mdx` (le build échouera).
+- ❌ Ne **jamais** utiliser de préfixe `NN-` sur le dossier de module (l'ordre vient du `order` dans `_module.mdx`).
+- ❌ Ne **jamais** mélanger les niveaux à l'intérieur d'un même module — si un pan du contenu vise un public nettement plus avancé, il mérite son propre module.
+
+### 13.d Après création — déléguer à Cowork
+
+Une fois le squelette du module en place (dossier + `_module.mdx` + au moins un article de référence), tu peux déléguer à Cowork :
+
+- la **rédaction** des articles suivants dans les catégories du nouveau module (§ 8) ;
+- les **mises à jour** factuelles ultérieures (§ 7).
+
+Cowork **ne crée pas** le module lui-même, mais peut en enrichir le contenu une fois le squelette posé.
+
+---
+
+## 14. Règles strictes — À NE JAMAIS enfreindre
+
+1. **Ne pas inventer** de fonctionnalité, de paramètre ou de comportement. Au moindre doute, écris explicitement : *« Information à vérifier »* et signale-le dans le rapport de fin de session (voir § 15).
 2. **Ne pas copier-coller** depuis les sources officielles. **Paraphrase toujours** — y compris les snippets de code (change les noms de variables, le contexte, les commentaires).
 3. **Ne jamais toucher au dossier `/content/en/`**, même pour un stub. Les traductions sont gérées séparément.
 4. **Ne jamais modifier `order`, `category`, ou le slug** d'un article existant sans confirmation explicite de l'utilisateur.
@@ -382,7 +535,7 @@ Une fois les faits validés, rédige la modification et applique-la au fichier c
 
 ---
 
-## 14. Rapport de fin de session
+## 15. Rapport de fin de session
 
 À la fin de **chaque session**, produis un rapport structuré selon ce template. Si une section est vide, écris « *Aucun* ».
 
@@ -392,15 +545,18 @@ Le champ **« Sources consultées »** est **obligatoire** : tu dois lister **ch
 ## Rapport de session — {YYYY-MM-DD}
 
 ### Articles mis à jour
-- `content/fr/03-api/02-prompt-caching.mdx` : ajout d'une section sur le TTL étendu (1h), mise à jour du tableau comparatif.
-- `content/fr/01-introduction/02-modeles-disponibles.mdx` : ajout de Haiku 4.5.
+- `content/fr/claude/03-api/02-prompt-caching.mdx` : ajout d'une section sur le TTL étendu (1h), mise à jour du tableau comparatif.
+- `content/fr/claude/01-introduction/02-modeles-disponibles.mdx` : ajout de Haiku 4.5.
 
 ### Articles créés
-- `content/fr/04-claude-code/03-mcp-integration.mdx` : nouveau, couvre l'intégration MCP dans Claude Code.
+- `content/fr/claude/04-claude-code/03-mcp-integration.mdx` : nouveau, couvre l'intégration MCP dans Claude Code.
+
+### Métadonnées de module mises à jour
+- `content/fr/claude/_module.mdx` : `lastUpdated` bumpé au {YYYY-MM-DD}, ajout du tag `mcp` suite au nouvel article.
 
 ### Articles nécessitant une traduction EN
-- `content/fr/04-claude-code/03-mcp-integration.mdx` (nouveau, EN absent)
-- `content/fr/03-api/02-prompt-caching.mdx` (mis à jour, EN non synchronisé)
+- `content/fr/claude/04-claude-code/03-mcp-integration.mdx` (nouveau, EN absent)
+- `content/fr/claude/03-api/02-prompt-caching.mdx` (mis à jour, EN non synchronisé)
 
 ### Sources consultées (OBLIGATOIRE)
 - `https://docs.claude.com/en/api/messages#prompt-caching` — consulté le 2026-04-18 — confirme le TTL étendu 1h (paramètre `cache_control: { type: "ephemeral", ttl: "1h" }`).

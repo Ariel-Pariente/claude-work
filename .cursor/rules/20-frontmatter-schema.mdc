@@ -1,0 +1,53 @@
+---
+description: Schémas Zod et règles de validation frontmatter articles et modules
+globs:
+  - content/**/*.mdx
+alwaysApply: false
+---
+
+# Frontmatter — schémas (alignés sur `lib/types.ts`)
+
+Les types runtime sont définis dans le code ; en cas d’écart, **`lib/types.ts`** fait foi.
+
+## Article (`<NN-slug>.mdx`) — `frontmatterSchema`
+
+Champs Zod :
+
+| Champ | Zod | Notes |
+|--------|-----|--------|
+| `title` | `string` min 1 | Affiché en h1 ; pas de `#` dans le corps pour le titre principal |
+| `description` | `string` min 1 | Meta + cards |
+| `category` | `string` min 1 | Doit matcher le dossier parent **sans** le préfixe `NN-` (ex. dossier `03-api` → `category: "api"`) |
+| `order` | `number` int ≥ 0 | Doit matcher le préfixe **NN** du fichier (ex. `02-foo.mdx` → `order: 2`) |
+| `lastUpdated` | `string` regex `YYYY-MM-DD` | Obligatoire, date seule |
+| `version` | `string` optional | Version produit / modèle de référence |
+| `tags` | `string[]` default `[]` | Tags techniques souvent en EN |
+| `level` | `enum` optional | `beginner` \| `intermediate` \| `advanced` — **clés EN uniquement** ; l’affichage FR vient de `messages/*.json` |
+| `prerequisites` | `string[]` default `[]` | Slugs `"<categorie>/<article>"` **existants dans le même module** (sinon build) |
+| `ogImage` | optional, regex chemin `/...` + extension `.png\|.jpg\|.jpeg\|.webp` | Souvent omis (OG auto) |
+
+## Module (`_module.mdx`) — `moduleSchema`
+
+| Champ | Zod | Notes |
+|--------|-----|--------|
+| `id` | regex `^[a-z0-9-]+$` | **Identique au nom du dossier** du module |
+| `title` | `string` min 1 | |
+| `description` | `string` min 1 | |
+| `order` | `number` int ≥ 0 | Ordre dans le catalogue `/cours` |
+| `icon` | optional, regex `^[A-Z][a-zA-Z0-9]*$` | Nom **PascalCase** d’icône **lucide-react** — https://lucide.dev/icons/ — **pas d’emoji** |
+| `level` | enum, **default** `beginner` | |
+| `prerequisites` | `string[]` default `[]` | IDs d’**autres modules** existants |
+| `estimatedDuration` | `string` default `""` | Texte libre affiché tel quel |
+| `tags` | `string[]` default `[]` | EN / filtres catalogue |
+| `status` | enum, **default** `draft` | `draft` \| `published` \| `coming-soon` — défaut **fail-safe** (invisible catalogue si draft) |
+| `ogImage` | optional, même regex que articles | |
+| `lastUpdated` | `YYYY-MM-DD` | Obligatoire |
+
+## Règles métier (rappel build)
+
+- **`level`** article ou module : jamais de libellés FR dans le YAML (`Débutant`, etc.).
+- **`status` module** : ne passer en `published` qu’après **relecture complète** ; tant que `draft`, le module ne sort pas au catalogue comme publié.
+- **`prerequisites`** article : chemins cohérents avec le graphe du module ; **prerequisites** module : IDs de modules réels.
+- **`ogImage`** : chemin sous forme `/chemin.ext` conforme au schéma.
+
+Corps MDX sous le frontmatter du module : optionnel ; affiché sur la page d’accueil du module quand présent.
